@@ -81,4 +81,16 @@ public class GameManager : MonoBehaviour
         Debug.Log(currentLevel + " evresinin sonundaki etkile�im odas�na ula��ld�!");
         // sahne y�kleme i�lemleri
     }
+
+    public void AdvanceToNextLevel()
+    {
+        // Evreyi bir sonraki seviyeye gecir
+        currentLevel++;
+        correctDecisionCount = 0; // Yeni bölüm için sayacı sıfırla
+        
+        Debug.Log("Evre başarıyla geçildi! Yeni Evre: " + currentLevel);
+
+        // Oyuncuyu yeni evrenin başlangıcına ışınla
+        FindAnyObjectByType<CorridorManager>().TeleportToCorridorStart();
+    }
 }
