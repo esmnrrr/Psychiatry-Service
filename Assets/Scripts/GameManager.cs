@@ -20,19 +20,19 @@ public class GameManager : MonoBehaviour
     public GameLevel currentLevel;
 
     [Header("Core Loop Mechanics")]
-    public int correctDecisionCount = 0; // Üst üste 6 doðru karar sayacý
+    public int correctDecisionCount = 0; // ï¿½st ï¿½ste 6 doï¿½ru karar sayacï¿½
 
     private void Awake()
     {
-        // Singleton mantýðýný uyguluyoruz
+        // Singleton mantï¿½ï¿½ï¿½nï¿½ uyguluyoruz
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject); // Eðer zaten bir GameManager varsa, yenisini yok et.
+            Destroy(gameObject); // Eï¿½er zaten bir GameManager varsa, yenisini yok et.
             return;
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject); // Sahneler arasý geçiþlerde GameManager'ýn silinmesini engeller.
+        DontDestroyOnLoad(gameObject); // Sahneler arasï¿½ geï¿½iï¿½lerde GameManager'ï¿½n silinmesini engeller.
     }
 
     private void Start()
@@ -42,40 +42,43 @@ public class GameManager : MonoBehaviour
 
     private void InitializeGame()
     {
-        // Oyun her baþladýðýnda 1. Ýnkar evresinden baþlar
+        // Oyun her baï¿½ladï¿½ï¿½ï¿½nda 1. ï¿½nkar evresinden baï¿½lar
         currentLevel = GameLevel.Denial;
         correctDecisionCount = 0;
 
-        Debug.Log("Psychiatry Service Baþladý. Mevcut Evre: " + currentLevel);
+        Debug.Log("Psychiatry Service Baï¿½ladï¿½. Mevcut Evre: " + currentLevel);
     }
 
-    // Oyuncu doðru karar verdiðinde tetiklenecek fonksiyon
+    // Oyuncu doï¿½ru karar verdiï¿½inde tetiklenecek fonksiyon
     public void RegisterCorrectDecision()
     {
-        correctDecisionCount++;
-        Debug.Log("Doðru karar! Mevcut Sayaç: " + correctDecisionCount + "/6");
+        // EÄŸer zaten 6'ya ulaÅŸtÄ±ysak, sayacÄ± daha fazla artÄ±rma ve iÅŸlemi durdur.
+        if (correctDecisionCount >= 6) return;
 
-        if (correctDecisionCount >= 6)
+        correctDecisionCount++;
+        Debug.Log("DoÄŸru karar! Mevcut SayaÃ§: " + correctDecisionCount + "/6");
+
+        if (correctDecisionCount == 6)
         {
-            // 6 doðru karara ulaþýldýðýnda bir sonraki evrenin etkileþim odasýna geçiþ yapýlacak
+            // 6 doÄŸru karara ulaÅŸÄ±ldÄ±ÄŸÄ±nda bir sonraki evrenin etkileÅŸim odasÄ±na geÃ§iÅŸ yapÄ±lacak
             LoadInteractionRoom();
         }
     }
 
-    // Oyuncu yanlýþ karar verdiðinde tetiklenecek fonksiyon
+    // Oyuncu yanlï¿½ï¿½ karar verdiï¿½inde tetiklenecek fonksiyon
     public void RegisterWrongDecision()
     {
-        // Eðer oyuncu anomaliyi kaçýrýr veya anomali yokken geri dönerse, sayaç sýfýrlanýr (0/6 olur)
+        // Eï¿½er oyuncu anomaliyi kaï¿½ï¿½rï¿½r veya anomali yokken geri dï¿½nerse, sayaï¿½ sï¿½fï¿½rlanï¿½r (0/6 olur)
         correctDecisionCount = 0;
-        Debug.Log("Yanlýþ karar! Sayaç sýfýrlandý.");
+        Debug.Log("Yanlï¿½ï¿½ karar! Sayaï¿½ sï¿½fï¿½rlandï¿½.");
 
-        // Burada Observer deseni ile karanlýk silüete "Bir adým yaklaþ!" mesajý göndereceðiz.
-        // OnWrongDecision?.Invoke(); gibi bir event yapýsý kuracaðýz.
+        // Burada Observer deseni ile karanlï¿½k silï¿½ete "Bir adï¿½m yaklaï¿½!" mesajï¿½ gï¿½ndereceï¿½iz.
+        // OnWrongDecision?.Invoke(); gibi bir event yapï¿½sï¿½ kuracaï¿½ï¿½z.
     }
 
     private void LoadInteractionRoom()
     {
-        Debug.Log(currentLevel + " evresinin sonundaki etkileþim odasýna ulaþýldý!");
-        // sahne yükleme iþlemleri
+        Debug.Log(currentLevel + " evresinin sonundaki etkileï¿½im odasï¿½na ulaï¿½ï¿½ldï¿½!");
+        // sahne yï¿½kleme iï¿½lemleri
     }
 }
