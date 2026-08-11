@@ -42,11 +42,14 @@ public class GameManager : MonoBehaviour
 
     private void InitializeGame()
     {
-        // Oyun her ba�lad���nda 1. �nkar evresinden ba�lar
-        currentLevel = GameLevel.Denial;
+        // Oyuna başlarken her zaman 0'dan başlamak yerine SaveManager'a soruyoruz
+        int savedLevelIndex = SaveManager.Instance.LoadGame();
+        
+        // Gelen sayıyı (0, 1, 2) tekrar Enum değerine (Denial, Anger) çeviriyoruz
+        currentLevel = (GameLevel)savedLevelIndex;
         correctDecisionCount = 0;
-
-        Debug.Log("Psychiatry Service Ba�lad�. Mevcut Evre: " + currentLevel);
+        
+        Debug.Log("Psychiatry Service Başladı. Mevcut Evre: " + currentLevel);
     }
 
     // Oyuncu do�ru karar verdi�inde tetiklenecek fonksiyon
@@ -84,11 +87,12 @@ public class GameManager : MonoBehaviour
 
     public void AdvanceToNextLevel()
     {
-        // Evreyi bir sonraki seviyeye gecir
-        currentLevel++;
+        currentLevel++; // Evreyi bir sonraki seviyeye gecir
         correctDecisionCount = 0; // Yeni bölüm için sayacı sıfırla
         
         Debug.Log("Evre başarıyla geçildi! Yeni Evre: " + currentLevel);
+
+        SaveManager.Instance.SaveGame((int)currentLevel); // Her bölüm sonundaki etkileşim odasında Auto-Save alıyoruz! 
 
         // Oyuncuyu yeni evrenin başlangıcına ışınla
         FindAnyObjectByType<CorridorManager>().TeleportToCorridorStart();
