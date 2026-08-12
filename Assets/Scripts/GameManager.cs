@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class GameManager : MonoBehaviour
 {
@@ -68,15 +69,18 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // Oyuncu yanl�� karar verdi�inde tetiklenecek fonksiyon
+    // Observer in dinleyeceği sinyal
+    public event Action OnWrongDecision; 
+
+    // Observer pattern ile yanlış karar verildiğinde tetiklenecek olay
     public void RegisterWrongDecision()
     {
-        // E�er oyuncu anomaliyi ka��r�r veya anomali yokken geri d�nerse, saya� s�f�rlan�r (0/6 olur)
-        correctDecisionCount = 0;
-        Debug.Log("Yanl�� karar! Saya� s�f�rland�.");
-
-        // Burada Observer deseni ile karanl�k sil�ete "Bir ad�m yakla�!" mesaj� g�nderece�iz.
-        // OnWrongDecision?.Invoke(); gibi bir event yap�s� kuraca��z.
+        // Eğer oyuncu anomaliyi kaçırır veya anomali yokken geri dönerse, sayaç sıfırlanır (0/6 olur)
+        correctDecisionCount = 0; 
+        Debug.Log("Yanlış karar! Sayaç sıfırlandı.");
+        
+        // Yanlış karar verildiğinde tüm dinleyicilere haber ver!
+        OnWrongDecision?.Invoke();
     }
 
     private void LoadInteractionRoom()
