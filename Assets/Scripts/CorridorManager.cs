@@ -90,7 +90,7 @@ public class CorridorManager : MonoBehaviour
                 if (hasAnomaly) ShowRandomAnomaly();
                 else ClearAnomalies();
             }
-            // Oyuncu geriye dönüp kapıdan geçse bile, ışınlandığında rotasyonunu (yönünü) zorla ileriye çevir!
+            // Oyuncu geriye dönüp kapıdan geçse bile, ışınlandığında rotasyonunu ileriye çevir!
             player.rotation = startPoint.rotation;
 
             // Oyuncu ışınlandıktan sonra silüeti de arkasına yerleştir
@@ -154,9 +154,9 @@ public class CorridorManager : MonoBehaviour
         cc.enabled = true;
         Debug.Log("Yeni evre başladı, koridora dönüldü.");
 
-        if (silhouetteManager != null) 
-        {
-            silhouetteManager.ResetMistakes();
-        }
+        // if (silhouetteManager != null) 
+        // {
+        //     silhouetteManager.ResetMistakes();
+        // }
     }
 }
