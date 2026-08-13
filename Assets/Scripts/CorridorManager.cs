@@ -16,6 +16,7 @@ public class CorridorManager : MonoBehaviour
 
     [Header("Yöneticiler")]
     public AnomalyManager anomalyManager; // Zarı atacak yönetici
+    public SilhouetteManager silhouetteManager; // Silüet için yönetici
 
     [Header("Anomali Objeleri (Test İçin)")]
     // Sahnedeki kırmızı küpleri tutacağımız liste
@@ -89,6 +90,16 @@ public class CorridorManager : MonoBehaviour
                 if (hasAnomaly) ShowRandomAnomaly();
                 else ClearAnomalies();
             }
+            // Oyuncu geriye dönüp kapıdan geçse bile, ışınlandığında rotasyonunu ileriye çevir!
+            player.rotation = startPoint.rotation;
+
+            // Oyuncu ışınlandıktan sonra silüeti de arkasına yerleştir
+            if (silhouetteManager != null && silhouetteManager.gameObject.activeInHierarchy)
+            {
+                // Artık startPoint'i referans olarak veriyoruz
+                silhouetteManager.RepositionBehindPlayer(startPoint);
+            }
+
             cc.enabled = true;
         }
         finally
@@ -142,9 +153,10 @@ public class CorridorManager : MonoBehaviour
         
         cc.enabled = true;
         Debug.Log("Yeni evre başladı, koridora dönüldü.");
+
+        // if (silhouetteManager != null) 
+        // {
+        //     silhouetteManager.ResetMistakes();
+        // }
     }
 }
-
-
-
-
