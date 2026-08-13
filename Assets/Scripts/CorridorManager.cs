@@ -3,8 +3,13 @@ using UnityEngine;
 public class CorridorManager : MonoBehaviour
 {
     [Header("Işınlanma Noktası")]
-    [SerializeField] private Transform startPoint; 
-    [SerializeField] private Transform player;     
+    [SerializeField] private Transform startPoint; // Koridorun Başlangıcı 
+    [SerializeField] private Transform endPoint;   // Koridorun Sonu 
+    [SerializeField] private Transform player;    
+
+    [Header("Tetikleyici Referansları")]
+    [SerializeField] private Transform forwardTriggerTransform;
+    [SerializeField] private Transform backwardTriggerTransform; 
 
     [Header("Anomali Durumu (Test İçin)")]
     public bool hasAnomaly = false; 
@@ -35,8 +40,8 @@ public class CorridorManager : MonoBehaviour
             // Anomali yokken ilerlemek DOĞRU karardır
             GameManager.Instance.RegisterCorrectDecision();
         }
-        
-        TeleportPlayer();
+        // İleri giderken startPoint de doğ
+        TeleportPlayerSeamless(forwardTriggerTransform, startPoint);
     }
 
     // Geri dönüş kapısından geçildiğinde tetiklenir
@@ -52,11 +57,13 @@ public class CorridorManager : MonoBehaviour
             // Anomali yokken geri dönmek YANLIŞ karardır
             GameManager.Instance.RegisterWrongDecision();
         }
-        
-        TeleportPlayer();
+        // Geri dönerken endPoint de doğmalı ki tersten koridora girsin
+        // Eğer endPoint yoksa yine startPoint kullanılabilir
+        Transform targetDestination = (endPoint != null) ? endPoint : startPoint;
+        TeleportPlayerSeamless(backwardTriggerTransform, targetDestination);
     }
 
-    private void TeleportPlayer()
+    private void TeleportPlayerSeamless(Transform sourceTrigger, Transform targetPoint)
     {
         CharacterController cc = player.GetComponent<CharacterController>();
         cc.enabled = false;
@@ -83,24 +90,32 @@ public class CorridorManager : MonoBehaviour
             }
             else
             {
-                player.position = startPoint.position;
+                // 1. Oyuncunun tetikleyiciye göre yerel farkını alıyoruz
+                Vector3 offset = player.position - sourceTrigger.position;
+
+                // 2. YERE DÜŞME HASTALIĞINI ÇÖZEN KRİTİK SATIR:
+                // Yükseklik (Y) offset'ini 0 yapıyoruz ki oyuncu dikeyde yerin altına çekilmesin!
+                offset.y = 0; 
+
+                // 3. Yeni pozisyonu hesapla
+                Vector3 targetPos = targetPoint.position + offset;
+                
+                // 4. Yüksekliği oyuncunun o anki zemin seviyesine (veya targetPoint'in seviyesine) eşitle
+                targetPos.y = startPoint.position.y; // Koridorun zemin yüksekliği
+
+                player.position = targetPos;
+
+                // ZAR ATMA VE ANOMALİ YÖNETİMİ
                 hasAnomaly = anomalyManager.RollForAnomaly();
 
-                // ZARIN SONUCUNA GÖRE KÜPLERİ GÖSTER VEYA SAKLA
                 if (hasAnomaly) ShowRandomAnomaly();
                 else ClearAnomalies();
             }
-            // Oyuncu geriye dönüp kapıdan geçse bile, ışınlandığında rotasyonunu ileriye çevir!
-            player.rotation = startPoint.rotation;
-
-            // Oyuncu ışınlandıktan sonra silüeti de arkasına yerleştir
+            // Silüeti yerleştir
             if (silhouetteManager != null && silhouetteManager.gameObject.activeInHierarchy)
             {
-                // Artık startPoint'i referans olarak veriyoruz
                 silhouetteManager.RepositionBehindPlayer(startPoint);
             }
-
-            cc.enabled = true;
         }
         finally
         {
@@ -146,17 +161,11 @@ public class CorridorManager : MonoBehaviour
         }
         
         player.position = startPoint.position;
-        hasAnomaly = false; 
+        hasAnomaly = false;
         
         // Yeni evre için koridora dönüldüğünde Crosshair UI'ını geri kapatıyoruz!
         player.GetComponent<PlayerController>().ToggleInteractionUI(false);
-        
         cc.enabled = true;
         Debug.Log("Yeni evre başladı, koridora dönüldü.");
-
-        // if (silhouetteManager != null) 
-        // {
-        //     silhouetteManager.ResetMistakes();
-        // }
     }
 }
