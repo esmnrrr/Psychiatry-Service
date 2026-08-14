@@ -1,130 +1,146 @@
 using UnityEngine;
+using TMPro;
 
 public class CorridorManager : MonoBehaviour
 {
-    [Header("Işınlanma Noktası")]
-    [SerializeField] private Transform startPoint; 
-    [SerializeField] private Transform player;     
+    [Header("Işınlanma Noktaları (Spawn Points)")]
+    [SerializeField] private Transform mainRoomSpawnPoint; // Yeşil kapının içi
+    [SerializeField] private Transform signRoomSpawnPoint; // Tabela odasının başı
+    [SerializeField] private Transform player;
 
-    [Header("Anomali Durumu (Test İçin)")]
-    public bool hasAnomaly = false; 
+    [Header("Karar Durumu")]
+    public bool hasAnomaly = false;
+    private bool decisionMadeThisLoop = false; 
+
+    [Header("Tabelalar (UI)")]
+    [SerializeField] private TMP_Text[] scoreSigns; 
 
     [Header("Etkileşim Odaları Işınlanma Noktaları")]
-    [Tooltip("Sırasıyla: 0-İnkar, 1-Öfke, 2-Pazarlık, 3-Depresyon, 4-Kabullenme, 5-Gerçeklik")]
-    [SerializeField] private Transform[] roomSpawnPoints; // Array haline getirdik
-    [SerializeField] private GameObject[] interactionRooms; // Sahnede SetActive=false olarak bekleyen odaların listesi
+    [SerializeField] private Transform[] roomSpawnPoints; 
+    [SerializeField] private GameObject[] interactionRooms; 
 
     [Header("Yöneticiler")]
-    public AnomalyManager anomalyManager; // Zarı atacak yönetici
-    public SilhouetteManager silhouetteManager; // Silüet için yönetici
+    public AnomalyManager anomalyManager; 
+    public SilhouetteManager silhouetteManager; 
 
-    [Header("Anomali Objeleri (Test İçin)")]
-    // Sahnedeki kırmızı küpleri tutacağımız liste
+    [Header("Anomali Objeleri")]
     [SerializeField] private GameObject[] anomalyObjects;
 
-    // İleri gidiş kapısından geçildiğinde tetiklenir
-    public void OnForwardTriggerEntered()
+    private void Start()
     {
-        if (hasAnomaly)
+        // 1. ÖĞRETİCİ TUR KONTROLÜ
+        if (!GameManager.Instance.isTutorialCompleted)
         {
-            // Anomali varken ilerlemek YANLIŞ karardır
-            GameManager.Instance.RegisterWrongDecision();
+            hasAnomaly = false;
+            ClearAnomalies();
+            Debug.Log("Oyun öğretici turda başladı. Anomali yok.");
         }
         else
         {
-            // Anomali yokken ilerlemek DOĞRU karardır
-            GameManager.Instance.RegisterCorrectDecision();
+            // Eğer oyuncu 2. evreden (kayıttan) devam ediyorsa direkt zar atabilir
+            hasAnomaly = anomalyManager.RollForAnomaly();
+            if (hasAnomaly) ShowRandomAnomaly();
+            else ClearAnomalies();
         }
         
-        TeleportPlayer();
+        decisionMadeThisLoop = false; 
+        UpdateSigns(); 
     }
 
-    // Geri dönüş kapısından geçildiğinde tetiklenir
-    public void OnBackwardTriggerEntered()
+    // --- 1. AŞAMA: ANA KORİDORDA KARAR VERME ---
+
+    public void OnMainForwardDoorEntered() // Mor Kapıya (İleri) Girdi
     {
-        if (hasAnomaly)
+        if (decisionMadeThisLoop) return;
+
+        if (hasAnomaly) GameManager.Instance.RegisterWrongDecision();
+        else GameManager.Instance.RegisterCorrectDecision();
+
+        FinishDecisionPhase();
+    }
+
+    public void OnMainBackwardDoorEntered() // Yeşil Kapıya (Geri) Döndü
+    {
+        if (decisionMadeThisLoop) return;
+
+        if (hasAnomaly) GameManager.Instance.RegisterCorrectDecision();
+        else GameManager.Instance.RegisterWrongDecision();
+
+        FinishDecisionPhase();
+    }
+
+    private void FinishDecisionPhase()
+    {
+        decisionMadeThisLoop = true;
+        UpdateSigns(); // Tabelayı anında güncelle
+        
+        // Karar verildi, oyuncuyu Tabela Odasına şutla!
+        TeleportTo(signRoomSpawnPoint);
+    }
+
+    // --- 2. AŞAMA: TABELA ODASINDAN ÇIKIŞ VE YENİ DÖNGÜ ---
+
+    public void OnSignRoomExitEntered()
+    {
+        // Sayaç 6 olduysa etkileşim odasına yolla
+        if (GameManager.Instance.correctDecisionCount == 6)
         {
-            // Anomali varken geri dönmek DOĞRU karardır
-            GameManager.Instance.RegisterCorrectDecision();
+            int currentLevelIndex = (int)GameManager.Instance.currentLevel;
+            interactionRooms[currentLevelIndex].SetActive(true);
+            
+            TeleportTo(roomSpawnPoints[currentLevelIndex]);
+            player.GetComponent<PlayerController>().ToggleInteractionUI(true);
+            ClearAnomalies();
         }
         else
         {
-            // Anomali yokken geri dönmek YANLIŞ karardır
-            GameManager.Instance.RegisterWrongDecision();
+            // Sayaç 6 değilse yeni döngüyü hazırla ve Ana Koridora yolla
+            decisionMadeThisLoop = false;
+            hasAnomaly = anomalyManager.RollForAnomaly();
+
+            if (hasAnomaly) ShowRandomAnomaly();
+            else ClearAnomalies();
+
+            if (silhouetteManager != null && silhouetteManager.gameObject.activeInHierarchy)
+            {
+                silhouetteManager.RepositionBehindPlayer(mainRoomSpawnPoint);
+            }
+
+            TeleportTo(mainRoomSpawnPoint);
         }
-        
-        TeleportPlayer();
     }
 
-    private void TeleportPlayer()
+    // --- BASİT VE KUSURSUZ IŞINLANMA FONKSİYONU ---
+    private void TeleportTo(Transform targetPoint)
     {
         CharacterController cc = player.GetComponent<CharacterController>();
         cc.enabled = false;
         
-        try{
-            // EĞER SAYAÇ 6 OLDUYSA MEVCUT EVRENİN ODASINA IŞINLA
-            if (GameManager.Instance.correctDecisionCount == 6)
-            {
-                // GameManager'daki enum'u (Denial=0, Anger=1 vs.) sayıya çeviriyoruz
-                int currentLevelIndex = (int)GameManager.Instance.currentLevel;
-                
-                // İlgili etkileşim odasını aktif ediyoruz
-                interactionRooms[currentLevelIndex].SetActive(true);
+        player.position = targetPoint.position;
+        player.rotation = targetPoint.rotation;
+        
+        Physics.SyncTransforms(); // Düşmeyi engelleyen güvenlik kodu
+        cc.enabled = true;
+    }
 
-                // O sayıdaki odaya ışınlıyoruz
-                player.position = roomSpawnPoints[currentLevelIndex].position;
-                
-                // Odaya girildiğinde Crosshair UI'ını açıyoruz!
-                player.GetComponent<PlayerController>().ToggleInteractionUI(true);
-                
-                Debug.Log("6 Doğru Karar! Oyuncu " + GameManager.Instance.currentLevel + " odasına ışınlandı.");
-                // Etkileşim odasına geçerken koridordaki anomalileri temizle
-                ClearAnomalies();
-            }
-            else
-            {
-                player.position = startPoint.position;
-                hasAnomaly = anomalyManager.RollForAnomaly();
-
-                // ZARIN SONUCUNA GÖRE KÜPLERİ GÖSTER VEYA SAKLA
-                if (hasAnomaly) ShowRandomAnomaly();
-                else ClearAnomalies();
-            }
-            // Oyuncu geriye dönüp kapıdan geçse bile, ışınlandığında rotasyonunu ileriye çevir!
-            player.rotation = startPoint.rotation;
-
-            // Oyuncu ışınlandıktan sonra silüeti de arkasına yerleştir
-            if (silhouetteManager != null && silhouetteManager.gameObject.activeInHierarchy)
-            {
-                // Artık startPoint'i referans olarak veriyoruz
-                silhouetteManager.RepositionBehindPlayer(startPoint);
-            }
-
-            cc.enabled = true;
-        }
-        finally
+    // --- YARDIMCI FONKSİYONLAR ---
+    private void UpdateSigns()
+    {
+        if (scoreSigns == null) return;
+        foreach (var sign in scoreSigns)
         {
-            cc.enabled = true;
+            if (sign != null) sign.text = GameManager.Instance.correctDecisionCount.ToString();
         }
     }
 
-    // Seçilen rastgele bir test anomalisini aktif eder
     private void ShowRandomAnomaly()
     {
-        // Önce her ihtimale karşı hepsini kapatalım
         ClearAnomalies();
-
-        // Eğer listeye obje koymayı unuttuysak hata vermesin
         if (anomalyObjects.Length == 0) return; 
-
-        // Listedeki küplerden rastgele birini seç
         int randomIndex = Random.Range(0, anomalyObjects.Length);
         anomalyObjects[randomIndex].SetActive(true);
-        
-        Debug.Log("Görsel Anomali Aktif Edildi: " + anomalyObjects[randomIndex].name);
     }
 
-    // Sahnedeki tüm anomali objelerini gizler
     private void ClearAnomalies()
     {
         foreach (GameObject obj in anomalyObjects)
@@ -133,30 +149,20 @@ public class CorridorManager : MonoBehaviour
         }
     }
 
-    public void TeleportToCorridorStart()
+    public void TeleportToCorridorStart() // GameManager bölüm atladığında çağırır
     {
-        CharacterController cc = player.GetComponent<CharacterController>();
-        cc.enabled = false;
-        
-        // Oyuncu evreyi geçip koridora döndüğünde, içinden çıktığı odayı bul ve KAPAT (FPS tasarrufu)
         int previousLevelIndex = (int)GameManager.Instance.currentLevel - 1;
         if(previousLevelIndex >= 0 && previousLevelIndex < interactionRooms.Length)
         {
             interactionRooms[previousLevelIndex].SetActive(false);
         }
         
-        player.position = startPoint.position;
-        hasAnomaly = false; 
-        
-        // Yeni evre için koridora dönüldüğünde Crosshair UI'ını geri kapatıyoruz!
+        hasAnomaly = false;
         player.GetComponent<PlayerController>().ToggleInteractionUI(false);
         
-        cc.enabled = true;
-        Debug.Log("Yeni evre başladı, koridora dönüldü.");
+        decisionMadeThisLoop = false; // Yeni evreye geçtik, kapıların kilidini tekrar aç!
 
-        // if (silhouetteManager != null) 
-        // {
-        //     silhouetteManager.ResetMistakes();
-        // }
+        // Yeni bölüm başlarken karakteri sıfırdan Ana Koridora at
+        TeleportTo(mainRoomSpawnPoint);
     }
 }

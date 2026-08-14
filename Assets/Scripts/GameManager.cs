@@ -21,7 +21,7 @@ public class GameManager : MonoBehaviour
     public GameLevel currentLevel;
 
     [Header("Core Loop Mechanics")]
-    public int correctDecisionCount = 0; // �st �ste 6 do�ru karar sayac�
+    public int correctDecisionCount = 0; // ust uste dogru karar sayisi, 6'ya ulasinca bir sonraki evreye gecilecek
 
     private void Awake()
     {
@@ -41,22 +41,30 @@ public class GameManager : MonoBehaviour
         InitializeGame();
     }
 
+    public bool isTutorialCompleted = false; 
     private void InitializeGame()
     {
-        // Oyuna başlarken her zaman 0'dan başlamak yerine SaveManager'a soruyoruz
         int savedLevelIndex = SaveManager.Instance.LoadGame();
-        
-        // Gelen sayıyı (0, 1, 2) tekrar Enum değerine (Denial, Anger) çeviriyoruz
         currentLevel = (GameLevel)savedLevelIndex;
         correctDecisionCount = 0;
+        
+        // EĞER OYUNCU KAYITLI BİR OYUNDAN (2. VEYA 3. EVREDEN) GELİYORSA ÖĞRETİCİYİ ATLA
+        if (savedLevelIndex > 0) isTutorialCompleted = true;
+        else isTutorialCompleted = false; // Yeni oyuna başlıyorsa öğretici aktif
         
         Debug.Log("Psychiatry Service Başladı. Mevcut Evre: " + currentLevel);
     }
 
-    // Oyuncu do�ru karar verdi�inde tetiklenecek fonksiyon
     public void RegisterCorrectDecision()
     {
-        // Eğer zaten 6'ya ulaştıysak, sayacı daha fazla artırma ve işlemi durdur.
+        // ÖĞRETİCİ TUR (TUR 0) MANTIĞI
+        if (!isTutorialCompleted)
+        {
+            isTutorialCompleted = true; // Öğreticiyi bitir ve kilitle
+            Debug.Log("Ezberleme (Öğretici) turu bitti! Gerçek test başlıyor.");
+            return; // DİKKAT: Sayacı artırmadan çıkıyoruz! Tabela 0 kalacak.
+        }
+
         if (correctDecisionCount >= 6) return;
 
         correctDecisionCount++;
@@ -64,22 +72,19 @@ public class GameManager : MonoBehaviour
 
         if (correctDecisionCount == 6)
         {
-            // 6 doğru karara ulaşıldığında bir sonraki evrenin etkileşim odasına geçiş yapılacak
             LoadInteractionRoom();
         }
     }
 
-    // Observer in dinleyeceği sinyal
+       // Observer in dinleyeceği sinyal
     public event Action OnWrongDecision; 
-
-    // Observer pattern ile yanlış karar verildiğinde tetiklenecek olay
     public void RegisterWrongDecision()
     {
-        // Eğer oyuncu anomaliyi kaçırır veya anomali yokken geri dönerse, sayaç sıfırlanır (0/6 olur)
+        // Eğer oyuncu öğretici turda panik yapıp geri dönerse (yanlış yaparsa) ceza verme
+        if (!isTutorialCompleted) return; 
+
         correctDecisionCount = 0; 
         Debug.Log("Yanlış karar! Sayaç sıfırlandı.");
-        
-        // Yanlış karar verildiğinde tüm dinleyicilere haber ver!
         OnWrongDecision?.Invoke();
     }
 
