@@ -5,8 +5,7 @@ using System.Collections;
 public class CorridorManager : MonoBehaviour
 {
     [Header("Işınlanma Noktaları (Spawn Points)")]
-    [SerializeField] private Transform mainRoomSpawnPoint; // Yeşil kapının içi
-    [SerializeField] private Transform signRoomSpawnPoint; // Tabela odasının başı
+    [SerializeField] private Transform mainRoomSpawnPoint; // Koridorun başı
     [SerializeField] private Transform player;
 
     [Header("Karar Durumu")]
@@ -28,7 +27,7 @@ public class CorridorManager : MonoBehaviour
     [SerializeField] private GameObject[] anomalyObjects;
 
     [Header("Fade Ayarları")]
-    [SerializeField] private FadeScreen fadeScreen; // kendi fade sistemin (CanvasGroup/Image alpha)
+    [SerializeField] private FadeScreen fadeScreen; 
     [SerializeField] private float fadeOutTime = 0.3f;
     [SerializeField] private float fadeInTime = 0.3f;
 
@@ -52,40 +51,39 @@ public class CorridorManager : MonoBehaviour
         UpdateSigns(); 
     }
 
-    // --- 1. AŞAMA: ANA KORİDORDA KARAR VERME ---
+    // =========================================================
+    // 1. AŞAMA: KAPI A (SADECE KARAR KAYDEDİLİR, IŞINLANMA YOK)
+    // =========================================================
 
-    public void OnMainForwardDoorEntered() 
+    public void OnDoorA_ForwardEntered() 
     {
         if (decisionMadeThisLoop) return;
 
         if (hasAnomaly) GameManager.Instance.RegisterWrongDecision();
         else GameManager.Instance.RegisterCorrectDecision();
 
-        FinishDecisionPhase();
+        decisionMadeThisLoop = true;
+        // Burada Door A'nın açılma animasyonunu tetikleyebilirsin
     }
 
-    public void OnMainBackwardDoorEntered() 
+    public void OnDoorA_BackwardEntered() 
     {
         if (decisionMadeThisLoop) return;
 
         if (hasAnomaly) GameManager.Instance.RegisterCorrectDecision();
         else GameManager.Instance.RegisterWrongDecision();
 
-        FinishDecisionPhase();
-    }
-
-    private void FinishDecisionPhase()
-    {
         decisionMadeThisLoop = true;
-        UpdateSigns(); // Tabelayı anında güncelle
-        
-        // Karar verildi, oyuncuyu Tabela Odasına şutla!
-        StartCoroutine(TeleportWithFade(signRoomSpawnPoint));
+        // Burada arkadaki Door A'nın açılma animasyonunu tetikleyebilirsin
     }
 
-    // --- 2. AŞAMA: TABELA ODASINDAN ÇIKIŞ VE YENİ DÖNGÜ ---
-    public void OnSignRoomExitEntered()
+    // =========================================================
+    // 2. AŞAMA: KAPI B (SİYAH EKRAN VE ASIL IŞINLANMA BURADA)
+    // =========================================================
+    
+    public void OnDoorB_Entered()
     {
+        // GDD Kuralı: Sayaç 6 olduysa bir sonraki evrenin etkileşim odasına yolla
         if (GameManager.Instance.correctDecisionCount == 6)
         {
             int currentLevelIndex = (int)GameManager.Instance.currentLevel;
@@ -99,14 +97,18 @@ public class CorridorManager : MonoBehaviour
         }
         else
         {
+            // 6 olmadıysa yeni anomali zarı at ve oyuncuyu koridorun başına at
             decisionMadeThisLoop = false;
             hasAnomaly = anomalyManager.RollForAnomaly();
 
             if (hasAnomaly) ShowRandomAnomaly();
             else ClearAnomalies();
+            
+            UpdateSigns(); // Skoru güncelle
 
             StartCoroutine(TeleportWithFade(mainRoomSpawnPoint, () =>
             {
+                // GDD Kuralı: Silüet oyuncunun arkasında belirir
                 if (silhouetteManager != null && silhouetteManager.gameObject.activeInHierarchy)
                     silhouetteManager.RepositionBehindPlayer(mainRoomSpawnPoint);
             }));
@@ -119,7 +121,6 @@ public class CorridorManager : MonoBehaviour
     {
         yield return fadeScreen.FadeOut(fadeOutTime); // Ekran kararır
 
-        // Ekran tamamen karardığı an
         CharacterController cc = player.GetComponent<CharacterController>();
         cc.enabled = false;
 
@@ -128,12 +129,13 @@ public class CorridorManager : MonoBehaviour
         Physics.SyncTransforms();
         cc.enabled = true;
 
-        onBlackScreen?.Invoke(); // Silüet yaklaştırma gibi işler burada yapılır
+        onBlackScreen?.Invoke(); 
 
         yield return new WaitForSeconds(0.05f); 
         yield return fadeScreen.FadeIn(fadeInTime); // Işık geri gelir
     }
 
+    // Yeni bölüm başlarken çağrılır
     public void TeleportToCorridorStart() 
     {
         int previousLevelIndex = (int)GameManager.Instance.currentLevel - 1;

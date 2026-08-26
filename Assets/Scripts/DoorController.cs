@@ -1,17 +1,20 @@
 using UnityEngine;
+using UnityEngine.Events; // Manager'a haber vermek için ekledik
 
 public class DoorController : MonoBehaviour
 {
     [Header("Ayarlar")]
     public Animator doorAnimator; 
-    public string boolName = "IsOpen"; // Artık kapıyı bu şalterle yöneteceğiz
+    public string boolName = "IsOpen"; 
     
+    [Header("Karar Verildiğinde Ne Olsun?")]
+    public UnityEvent onDoorOpened; // E'ye basıldığında CorridorManager'ı tetikleyecek
+
     private bool isPlayerNear = false;
-    private bool isOpened = false; // Kapının güncel durumu
+    private bool isOpened = false; 
 
     void Update()
     {
-        // Oyuncu yakındaysa, kapı KAPALIYSA ve E'ye basarsa
         if (isPlayerNear && !isOpened && Input.GetKeyDown(KeyCode.E))
         {
             OpenDoor();
@@ -21,21 +24,22 @@ public class DoorController : MonoBehaviour
     private void OpenDoor()
     {
         isOpened = true;
-        
-        // Animator'deki IsOpen şalterini kaldır (Kapıyı aç ve açık tut)
         doorAnimator.SetBool(boolName, true); 
         
-        // Ekrondaki "E - Etkileşime Geç" yazısını kapat
-        FindAnyObjectByType<PlayerController>().ToggleInteractionUI(false);
+        // CORRIDOR MANAGER'A HABER VER! (Karar hafızaya alınsın)
+        onDoorOpened.Invoke(); 
+        
+        PlayerController pc = FindAnyObjectByType<PlayerController>();
+        if(pc != null) pc.ToggleInteractionUI(false);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        // Oyuncu alana girerse ve kapı kapalıysa UI göster
         if (other.CompareTag("Player") && !isOpened)
         {
             isPlayerNear = true;
-            other.GetComponent<PlayerController>().ToggleInteractionUI(true);
+            PlayerController pc = other.GetComponent<PlayerController>();
+            if(pc != null) pc.ToggleInteractionUI(true);
         }
     }
 
@@ -44,14 +48,14 @@ public class DoorController : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             isPlayerNear = false;
-            other.GetComponent<PlayerController>().ToggleInteractionUI(false);
+            PlayerController pc = other.GetComponent<PlayerController>();
+            if(pc != null) pc.ToggleInteractionUI(false);
             
-            // OYUNCU UZAKLAŞTIĞINDA VEYA IŞINLANDIĞINDA KAPIYI KAPAT
+            // OYUNCU UZAKLAŞINCA KAPIYI KAPAT
             if (isOpened)
             {
-                // Animator'deki IsOpen şalterini indir (Kapıyı kapat)
                 doorAnimator.SetBool(boolName, false);
-                isOpened = false; // Kapı kapandı, artık tekrar açılabilir
+                isOpened = false; 
             }
         }
     }
