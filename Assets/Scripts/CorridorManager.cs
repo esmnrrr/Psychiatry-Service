@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System.Collections; 
 
 public class CorridorManager : MonoBehaviour
 {
@@ -26,6 +27,11 @@ public class CorridorManager : MonoBehaviour
     [Header("Anomali Objeleri")]
     [SerializeField] private GameObject[] anomalyObjects;
 
+    [Header("Fade Ayarları")]
+    [SerializeField] private FadeScreen fadeScreen; // kendi fade sistemin (CanvasGroup/Image alpha)
+    [SerializeField] private float fadeOutTime = 0.3f;
+    [SerializeField] private float fadeInTime = 0.3f;
+
     private void Start()
     {
         // 1. ÖĞRETİCİ TUR KONTROLÜ
@@ -37,7 +43,6 @@ public class CorridorManager : MonoBehaviour
         }
         else
         {
-            // Eğer oyuncu 2. evreden (kayıttan) devam ediyorsa direkt zar atabilir
             hasAnomaly = anomalyManager.RollForAnomaly();
             if (hasAnomaly) ShowRandomAnomaly();
             else ClearAnomalies();
@@ -49,7 +54,7 @@ public class CorridorManager : MonoBehaviour
 
     // --- 1. AŞAMA: ANA KORİDORDA KARAR VERME ---
 
-    public void OnMainForwardDoorEntered() // Mor Kapıya (İleri) Girdi
+    public void OnMainForwardDoorEntered() 
     {
         if (decisionMadeThisLoop) return;
 
@@ -59,7 +64,7 @@ public class CorridorManager : MonoBehaviour
         FinishDecisionPhase();
     }
 
-    public void OnMainBackwardDoorEntered() // Yeşil Kapıya (Geri) Döndü
+    public void OnMainBackwardDoorEntered() 
     {
         if (decisionMadeThisLoop) return;
 
@@ -75,55 +80,78 @@ public class CorridorManager : MonoBehaviour
         UpdateSigns(); // Tabelayı anında güncelle
         
         // Karar verildi, oyuncuyu Tabela Odasına şutla!
-        TeleportTo(signRoomSpawnPoint);
+        StartCoroutine(TeleportWithFade(signRoomSpawnPoint));
     }
 
     // --- 2. AŞAMA: TABELA ODASINDAN ÇIKIŞ VE YENİ DÖNGÜ ---
-
     public void OnSignRoomExitEntered()
     {
-        // Sayaç 6 olduysa etkileşim odasına yolla
         if (GameManager.Instance.correctDecisionCount == 6)
         {
             int currentLevelIndex = (int)GameManager.Instance.currentLevel;
             interactionRooms[currentLevelIndex].SetActive(true);
-            
-            TeleportTo(roomSpawnPoints[currentLevelIndex]);
-            player.GetComponent<PlayerController>().ToggleInteractionUI(true);
-            ClearAnomalies();
+
+            StartCoroutine(TeleportWithFade(roomSpawnPoints[currentLevelIndex], () =>
+            {
+                player.GetComponent<PlayerController>().ToggleInteractionUI(true);
+                ClearAnomalies();
+            }));
         }
         else
         {
-            // Sayaç 6 değilse yeni döngüyü hazırla ve Ana Koridora yolla
             decisionMadeThisLoop = false;
             hasAnomaly = anomalyManager.RollForAnomaly();
 
             if (hasAnomaly) ShowRandomAnomaly();
             else ClearAnomalies();
 
-            if (silhouetteManager != null && silhouetteManager.gameObject.activeInHierarchy)
+            StartCoroutine(TeleportWithFade(mainRoomSpawnPoint, () =>
             {
-                silhouetteManager.RepositionBehindPlayer(mainRoomSpawnPoint);
-            }
-
-            TeleportTo(mainRoomSpawnPoint);
+                if (silhouetteManager != null && silhouetteManager.gameObject.activeInHierarchy)
+                    silhouetteManager.RepositionBehindPlayer(mainRoomSpawnPoint);
+            }));
         }
     }
 
-    // --- BASİT VE KUSURSUZ IŞINLANMA FONKSİYONU ---
-    private void TeleportTo(Transform targetPoint)
+    // --- IŞINLANMA SİSTEMİ ---
+
+    private IEnumerator TeleportWithFade(Transform targetPoint, System.Action onBlackScreen = null)
     {
+        yield return fadeScreen.FadeOut(fadeOutTime); // Ekran kararır
+
+        // Ekran tamamen karardığı an
         CharacterController cc = player.GetComponent<CharacterController>();
         cc.enabled = false;
-        
+
         player.position = targetPoint.position;
         player.rotation = targetPoint.rotation;
-        
-        Physics.SyncTransforms(); // Düşmeyi engelleyen güvenlik kodu
+        Physics.SyncTransforms();
         cc.enabled = true;
+
+        onBlackScreen?.Invoke(); // Silüet yaklaştırma gibi işler burada yapılır
+
+        yield return new WaitForSeconds(0.05f); 
+        yield return fadeScreen.FadeIn(fadeInTime); // Işık geri gelir
+    }
+
+    public void TeleportToCorridorStart() 
+    {
+        int previousLevelIndex = (int)GameManager.Instance.currentLevel - 1;
+        if(previousLevelIndex >= 0 && previousLevelIndex < interactionRooms.Length)
+        {
+            interactionRooms[previousLevelIndex].SetActive(false);
+        }
+        
+        hasAnomaly = false;
+        player.GetComponent<PlayerController>().ToggleInteractionUI(false);
+        
+        decisionMadeThisLoop = false; 
+
+        StartCoroutine(TeleportWithFade(mainRoomSpawnPoint));
     }
 
     // --- YARDIMCI FONKSİYONLAR ---
+    
     private void UpdateSigns()
     {
         if (scoreSigns == null) return;
@@ -147,22 +175,5 @@ public class CorridorManager : MonoBehaviour
         {
             obj.SetActive(false);
         }
-    }
-
-    public void TeleportToCorridorStart() // GameManager bölüm atladığında çağırır
-    {
-        int previousLevelIndex = (int)GameManager.Instance.currentLevel - 1;
-        if(previousLevelIndex >= 0 && previousLevelIndex < interactionRooms.Length)
-        {
-            interactionRooms[previousLevelIndex].SetActive(false);
-        }
-        
-        hasAnomaly = false;
-        player.GetComponent<PlayerController>().ToggleInteractionUI(false);
-        
-        decisionMadeThisLoop = false; // Yeni evreye geçtik, kapıların kilidini tekrar aç!
-
-        // Yeni bölüm başlarken karakteri sıfırdan Ana Koridora at
-        TeleportTo(mainRoomSpawnPoint);
     }
 }
