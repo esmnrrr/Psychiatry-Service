@@ -52,7 +52,7 @@ public class CorridorManager : MonoBehaviour
     }
 
     // =========================================================
-    // 1. AŞAMA: KAPI A (SADECE KARAR KAYDEDİLİR, IŞINLANMA YOK)
+    // 1. AŞAMA: KAPI A (KARAR KAYDEDİLİR VE IŞINLANMA BAŞLATILIR)
     // =========================================================
 
     public void OnDoorA_ForwardEntered() 
@@ -63,7 +63,9 @@ public class CorridorManager : MonoBehaviour
         else GameManager.Instance.RegisterCorrectDecision();
 
         decisionMadeThisLoop = true;
-        // Burada Door A'nın açılma animasyonunu tetikleyebilirsin
+        
+        // YENİ EKLENEN SATIR: Karar verildikten sonra ışınlanma sistemini tetikle!
+        OnDoorB_Entered(); 
     }
 
     public void OnDoorA_BackwardEntered() 
@@ -74,7 +76,9 @@ public class CorridorManager : MonoBehaviour
         else GameManager.Instance.RegisterWrongDecision();
 
         decisionMadeThisLoop = true;
-        // Burada arkadaki Door A'nın açılma animasyonunu tetikleyebilirsin
+        
+        // YENİ EKLENEN SATIR: Karar verildikten sonra ışınlanma sistemini tetikle!
+        OnDoorB_Entered(); 
     }
 
     // =========================================================
