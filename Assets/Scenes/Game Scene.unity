@@ -334,7 +334,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 840dc952bcec38e44aeb707f5e92c3b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorController
-  doorAnimator: {fileID: 160529214}
+  doorAnimator: {fileID: 1852064804}
   boolName: IsOpen
   onDoorOpened:
     m_PersistentCalls:
@@ -2558,6 +2558,7 @@ GameObject:
   - component: {fileID: 625184398}
   - component: {fileID: 625184397}
   - component: {fileID: 625184396}
+  - component: {fileID: 625184399}
   m_Layer: 0
   m_Name: Trigger_Teleport_Forward
   m_TagString: Untagged
@@ -2622,12 +2623,29 @@ Transform:
   m_GameObject: {fileID: 625184395}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.5, y: 1.5, z: 32}
+  m_LocalPosition: {x: -1.5, y: 1.5, z: 31.94}
   m_LocalScale: {x: 3, y: 3, z: 0.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &625184399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 625184395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 840dc952bcec38e44aeb707f5e92c3b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorController
+  doorAnimator: {fileID: 1266535551}
+  boolName: IsOpen
+  onDoorOpened:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &639389715
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6696,6 +6714,7 @@ GameObject:
   - component: {fileID: 1832612076}
   - component: {fileID: 1832612075}
   - component: {fileID: 1832612074}
+  - component: {fileID: 1832612077}
   m_Layer: 0
   m_Name: Trigger_Teleport_Backward
   m_TagString: Untagged
@@ -6760,12 +6779,29 @@ Transform:
   m_GameObject: {fileID: 1832612073}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.5, y: 1.5, z: -12}
+  m_LocalPosition: {x: -1.5, y: 1.5, z: -11.37}
   m_LocalScale: {x: 3, y: 3, z: 0.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1832612077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1832612073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 840dc952bcec38e44aeb707f5e92c3b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorController
+  doorAnimator: {fileID: 1528738096}
+  boolName: IsOpen
+  onDoorOpened:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1845840434
 PrefabInstance:
   m_ObjectHideFlags: 0
