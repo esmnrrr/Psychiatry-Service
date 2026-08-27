@@ -1,28 +1,17 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class TriggerEvent : MonoBehaviour
 {
-    // Kapı türlerini listeden seçebilmek için Enum oluşturduk
-    public enum DoorType 
-    { 
-        AnaKoridor_IleriMorkapi, 
-        AnaKoridor_GeriYesilKapi, 
-        TabelaOdasi_CikisKapisi 
-    }
-    
-    public DoorType doorType;
-    public CorridorManager corridorManager;
+    [Header("Oyuncu Kutunun İçine Girince Ne Olsun?")]
+    public UnityEvent onPlayerEnter;
 
     private void OnTriggerEnter(Collider other)
     {
+        // Sadece çarpan obje "Player" etiketine sahipse çalışsın
         if (other.CompareTag("Player"))
         {
-            if (doorType == DoorType.AnaKoridor_IleriMorkapi) 
-                corridorManager.OnMainForwardDoorEntered();
-            else if (doorType == DoorType.AnaKoridor_GeriYesilKapi) 
-                corridorManager.OnMainBackwardDoorEntered();
-            else if (doorType == DoorType.TabelaOdasi_CikisKapisi) 
-                corridorManager.OnSignRoomExitEntered();
+            onPlayerEnter.Invoke();
         }
     }
 }
