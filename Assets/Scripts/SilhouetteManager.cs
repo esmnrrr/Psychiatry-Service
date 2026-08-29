@@ -30,19 +30,28 @@ public class SilhouetteManager : MonoBehaviour
     // CorridorManager her ışınlanma yaptığında bu fonksiyonu çağıracak
     public void RepositionBehindPlayer(Transform startPoint)
     {
-        // Oyuncunun arkasında, hata sayısına (wrongCount) göre hesaplanmış mesafe
-        float currentDistance = baseDistance - (wrongCount * approachStep);
+        // 1. DOĞRU MATEMATİK: Uzaktan başla (15m), hata yaptıkça mesafeyi azalt (yaklaş)!
+        // 0 Hata = 15 metre, 1 Hata = 11 metre, 2 Hata = 7 metre.
+        float currentDistance = baseDistance - (wrongCount * approachStep); 
+
+        // Güvenlik: Canan en fazla 2 metre dibine kadar girebilsin (içinden geçmesin)
+        currentDistance = Mathf.Max(currentDistance, 2f);
+
+        // 2. Yönü yere paralel hale getir
+        Vector3 flatForward = startPoint.forward;
+        flatForward.y = 0; 
+        flatForward.Normalize();
         
-        // Oyuncunun arkasına ışınlanacak pozisyonu hesapla
-        Vector3 spawnPos = startPoint.position - (startPoint.forward * currentDistance);
+        // 3. Pozisyonu uygula
+        Vector3 spawnPos = startPoint.position + (flatForward * currentDistance);
         
-        // Silüetin Y ekseni (yüksekliği) oyuncuyla aynı hizada kalsın
-        spawnPos.y = player.position.y + 1f;
-        
+        spawnPos.y = startPoint.position.y; 
         transform.position = spawnPos;
         
-        // Silüet her zaman oyuncunun ensesine doğru baksın
-        transform.LookAt(new Vector3(player.position.x, transform.position.y, player.position.z));
+        // 4. Silüet her zaman oyuncuya (sana) baksın
+        Vector3 lookPos = player.position;
+        lookPos.y = transform.position.y; 
+        transform.LookAt(lookPos);
     }
 
     private void HandleWrongDecision()
