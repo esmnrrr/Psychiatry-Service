@@ -2203,7 +2203,7 @@ Transform:
   m_GameObject: {fileID: 823423744}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.5, y: 0.1, z: 1.12}
+  m_LocalPosition: {x: -1.5, y: 1, z: 1.12}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5609,6 +5609,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76b4e43d0e036e644a0109b5f671cb4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnomalyManager
+  anomalyList:
+  - {fileID: 1720332345}
+  - {fileID: 569596263}
+  - {fileID: 816928064}
+  - {fileID: 1357738084}
   baseAnomalyChance: 40
   maxConsecutiveAnomalies: 2
   maxConsecutiveEmpties: 3
@@ -5644,11 +5649,6 @@ MonoBehaviour:
   - {fileID: 0}
   anomalyManager: {fileID: 2028435024}
   silhouetteManager: {fileID: 1184367364}
-  anomalyObjects:
-  - {fileID: 1720332345}
-  - {fileID: 569596263}
-  - {fileID: 816928064}
-  - {fileID: 1357738084}
   silhouetteAnchorPoint: {fileID: 1799771090}
 --- !u!4 &2028435026
 Transform:

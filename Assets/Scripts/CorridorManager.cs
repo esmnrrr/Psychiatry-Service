@@ -5,7 +5,7 @@ using System.Collections;
 public class CorridorManager : MonoBehaviour
 {
     [Header("Işınlanma Noktaları (Spawn Points)")]
-    [SerializeField] private Transform mainRoomSpawnPoint; // Koridorun başı
+    [SerializeField] private Transform mainRoomSpawnPoint; 
     [SerializeField] private Transform player;
 
     [Header("Karar Durumu")]
@@ -23,9 +23,6 @@ public class CorridorManager : MonoBehaviour
     public AnomalyManager anomalyManager; 
     public SilhouetteManager silhouetteManager; 
 
-    [Header("Anomali Objeleri")]
-    [SerializeField] private GameObject[] anomalyObjects;
-
     [Header("Silüet Ayarları")]
     [SerializeField] private Transform silhouetteAnchorPoint; 
 
@@ -35,23 +32,20 @@ public class CorridorManager : MonoBehaviour
         if (!GameManager.Instance.isTutorialCompleted)
         {
             hasAnomaly = false;
-            ClearAnomalies();
+            anomalyManager.ClearAllAnomalies(); // Temizlik işi artık AnomalyManager'da!
             Debug.Log("Oyun öğretici turda başladı. Anomali yok.");
         }
         else
         {
-            hasAnomaly = anomalyManager.RollForAnomaly();
-            if (hasAnomaly) ShowRandomAnomaly();
-            else ClearAnomalies();
+            anomalyManager.ClearAllAnomalies();
+            hasAnomaly = anomalyManager.RollForAnomaly(); // Zarı at
+            
+            if (hasAnomaly) anomalyManager.SelectRandomAnomaly(); // Zar anomali derse seç
         }
         
         decisionMadeThisLoop = false; 
         UpdateSigns(); 
     }
-
-    // =========================================================
-    // 1. AŞAMA: KAPI A (KARAR KAYDEDİLİR VE IŞINLANMA BAŞLATILIR)
-    // =========================================================
 
     public void OnDoorA_ForwardEntered() 
     {
@@ -61,8 +55,6 @@ public class CorridorManager : MonoBehaviour
         else GameManager.Instance.RegisterCorrectDecision();
 
         decisionMadeThisLoop = true;
-        
-        //Karar verildikten sonra ışınlanma sistemini tetikle!
         OnDoorB_Entered(); 
     }
 
@@ -74,18 +66,11 @@ public class CorridorManager : MonoBehaviour
         else GameManager.Instance.RegisterWrongDecision();
 
         decisionMadeThisLoop = true;
-        
-        //Karar verildikten sonra ışınlanma sistemini tetikle!
         OnDoorB_Entered(); 
     }
 
-    // =========================================================
-    // 2. AŞAMA: KAPI B (SİYAH EKRAN VE ASIL IŞINLANMA)
-    // =========================================================
-    
     public void OnDoorB_Entered()
     {
-        // Sayaç 6 olduysa bir sonraki evrenin etkileşim odasına yolla
         if (GameManager.Instance.correctDecisionCount == 6)
         {
             int currentLevelIndex = (int)GameManager.Instance.currentLevel;
@@ -94,23 +79,22 @@ public class CorridorManager : MonoBehaviour
             StartCoroutine(TeleportWithFade(roomSpawnPoints[currentLevelIndex], () =>
             {
                 player.GetComponent<PlayerController>().ToggleInteractionUI(true);
-                ClearAnomalies();
+                anomalyManager.ClearAllAnomalies();
             }));
         }
         else
         {
-            // 6 olmadıysa yeni anomali zarı at ve oyuncuyu koridorun başına at
             decisionMadeThisLoop = false;
-            hasAnomaly = anomalyManager.RollForAnomaly();
-
-            if (hasAnomaly) ShowRandomAnomaly();
-            else ClearAnomalies();
+            anomalyManager.ClearAllAnomalies();
             
-            UpdateSigns(); // Skoru güncelle
+            // YENİ SİSTEM: Tüm anomali kararları tek bir merkezden verilir
+            hasAnomaly = anomalyManager.RollForAnomaly();
+            if (hasAnomaly) anomalyManager.SelectRandomAnomaly();
+            
+            UpdateSigns(); 
 
             StartCoroutine(TeleportWithFade(mainRoomSpawnPoint, () =>
             {
-                // GDD Kuralı: Silüet oyuncunun arkasında belirir
                 if (silhouetteManager != null && silhouetteManager.gameObject.activeInHierarchy)
                 {
                     silhouetteManager.RepositionBehindPlayer(silhouetteAnchorPoint);
@@ -119,27 +103,27 @@ public class CorridorManager : MonoBehaviour
         }
     }
 
-    // --- IŞINLANMA SİSTEMİ ---
-
     private IEnumerator TeleportWithFade(Transform targetPoint, System.Action onTeleport = null)
     {
-        // Ekran kararma (FadeOut) satırını sildik, kusursuz ve anlık ışınlanmaya geçtik.
-        
         CharacterController cc = player.GetComponent<CharacterController>();
+        
+        // 1. Motoru kapat
         cc.enabled = false;
 
+        // 2. Yeni yere taşı ve pozisyonu Unity'ye zorla işlet
         player.position = targetPoint.position;
         player.rotation = targetPoint.rotation;
         Physics.SyncTransforms();
+
+        // 3. HATA ÇÖZÜMÜ: Motoru 1 kare beklemeden HEMEN aç
         cc.enabled = true;
 
-        onTeleport?.Invoke(); 
-
-        // Coroutine hata vermesin diye frame atlayıp işlemi bitiriyoruz.
+        // 4. Şimdi 1 kare bekle ki her şey yerine otursun
         yield return null; 
+        
+        onTeleport?.Invoke(); 
     }
 
-    // Yeni bölüm başlarken çağrılır
     public void TeleportToCorridorStart() 
     {
         int previousLevelIndex = (int)GameManager.Instance.currentLevel - 1;
@@ -149,37 +133,20 @@ public class CorridorManager : MonoBehaviour
         }
         
         hasAnomaly = false;
-        player.GetComponent<PlayerController>().ToggleInteractionUI(false);
+        anomalyManager.ClearAllAnomalies();
         
+        player.GetComponent<PlayerController>().ToggleInteractionUI(false);
         decisionMadeThisLoop = false; 
 
         StartCoroutine(TeleportWithFade(mainRoomSpawnPoint));
     }
 
-    // --- YARDIMCI FONKSİYONLAR ---
-    
     private void UpdateSigns()
     {
         if (scoreSigns == null) return;
         foreach (var sign in scoreSigns)
         {
             if (sign != null) sign.text = GameManager.Instance.correctDecisionCount.ToString();
-        }
-    }
-
-    private void ShowRandomAnomaly()
-    {
-        ClearAnomalies();
-        if (anomalyObjects.Length == 0) return; 
-        int randomIndex = Random.Range(0, anomalyObjects.Length);
-        anomalyObjects[randomIndex].SetActive(true);
-    }
-
-    private void ClearAnomalies()
-    {
-        foreach (GameObject obj in anomalyObjects)
-        {
-            obj.SetActive(false);
         }
     }
 }
