@@ -12,6 +12,7 @@ public class SilhouetteManager : MonoBehaviour
     public GameObject jumpScareImage; // Canvas'taki gizli resmi buraya sürükleyeceğiz
 
     private int wrongCount = 0; // O leveldeki hata sayısı
+    private int currentFatalMistake = 3; // O anki tur için belirlenen eşik
 
     private void Start()
     {
@@ -64,8 +65,8 @@ public class SilhouetteManager : MonoBehaviour
             ps.Play();  // Efekti baştan başlatır
         }
 
-        // Eğer 3. hataysa, ışınlandıktan hemen sonra üstüne yürüme sekansını başlat!
-        if (wrongCount >= 3)
+        // 5. Eğer hata sayısı eşik değerine ulaştıysa jump scare başlat
+        if (wrongCount >= currentFatalMistake)
         {
             StartCoroutine(JumpScareRoutine());
         }
@@ -74,7 +75,7 @@ public class SilhouetteManager : MonoBehaviour
     private void HandleWrongDecision()
     {
         wrongCount++;
-        Debug.Log("Silüet yaklaşıyor! Hata sayısı: " + wrongCount + "/3");
+        Debug.Log("Silüet yaklaşıyor! Hata sayısı: " + wrongCount + "/" + currentFatalMistake);
     }
 
     private void TriggerJumpScare()
@@ -88,13 +89,12 @@ public class SilhouetteManager : MonoBehaviour
 
     private IEnumerator JumpScareRoutine()
     {
-        CharacterController cc = player.GetComponent<CharacterController>();
         PlayerController pController = player.GetComponent<PlayerController>(); 
         
-        if (cc != null) cc.enabled = false; 
-        if (pController != null) pController.enabled = false; 
+        // YENİ SİSTEM: Scripti tamamen KAPATMIYORUZ, sadece yürüme/etkileşim kilidini açıyoruz!
+        if (pController != null) pController.canMove = false; 
 
-        // 1. ÜZERİNE KAYMA AŞAMASI (0.8 saniye)
+        // 1. ÜZERİNE KAYMA AŞAMASI
         float elapsed = 0f;
         float duration = 0.8f; 
         Vector3 startPos = transform.position;
@@ -105,7 +105,11 @@ public class SilhouetteManager : MonoBehaviour
             float shakeX = Random.Range(-0.05f, 0.05f);
             float floatY = Mathf.Sin(elapsed * 30f) * 0.1f; 
 
-            Vector3 targetPos = Vector3.Lerp(startPos, player.position, t);
+            // Canan'ın hedefinin yüksekliğini kendi yüksekliğine (zemine) sabitliyoruz
+            Vector3 targetPlayerPos = player.position;
+            targetPlayerPos.y = startPos.y; 
+
+            Vector3 targetPos = Vector3.Lerp(startPos, targetPlayerPos, t);
             transform.position = targetPos + new Vector3(shakeX, floatY, 0);
             
             Vector3 lookPos = player.position;
@@ -116,27 +120,26 @@ public class SilhouetteManager : MonoBehaviour
             yield return null; 
         }
 
-        // 2. JUMP SCARE ANI (Yüz Ekrana Fırlar!)
+        // 2. JUMP SCARE ANI
         if (jumpScareImage != null) jumpScareImage.SetActive(true);
-        
-        // Şokun geçmesi için görsel 1 saniye ekranda kalır
         yield return new WaitForSeconds(1f); 
         
         // 3. SIFIRLAMA VE TEMİZLİK
-        if (jumpScareImage != null) jumpScareImage.SetActive(false); // Yüzü tekrar gizle
+        if (jumpScareImage != null) jumpScareImage.SetActive(false); 
         
         wrongCount = 0; 
         if (GameManager.Instance != null) GameManager.Instance.correctDecisionCount = 0;
 
         transform.position = new Vector3(0, -1000f, 0); 
 
-        if (cc != null) cc.enabled = true;
-        if (pController != null) pController.enabled = true;
+        // OYUNCUYU SERBEST BIRAK
+        if (pController != null) pController.canMove = true;
     }
 
     // Yeni level'e geçildiğinde sayacı sıfırlamak için
     public void ResetMistakes()
     {
         wrongCount = 0;
+        currentFatalMistake = Random.Range(2, 5);
     }
 }

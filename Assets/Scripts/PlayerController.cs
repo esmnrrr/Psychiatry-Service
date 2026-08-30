@@ -1,104 +1,127 @@
 using UnityEngine;
 using TMPro;
 
-[RequireComponent(typeof(CharacterController))] // Char da CharacterController bile�eni yoksa otomatik ekler
+[RequireComponent(typeof(CharacterController))] 
 public class PlayerController : MonoBehaviour
 {
-    [Header("Hareket Ayarlar�")]
-    [SerializeField] private float walkSpeed = 3.0f; // Normal y�r�me h�z�
-    [SerializeField] private float runSpeed = 5.0f;  // Ko�ma h�z�
-    [SerializeField] private float gravity = -9.81f; // Yer�ekimi kuvveti
+    [Header("Hareket Ayarları")]
+    [SerializeField] private float walkSpeed = 3.0f; 
+    [SerializeField] private float runSpeed = 5.0f;  
+    [SerializeField] private float gravity = -9.81f; 
 
-    [Header("Kamera Ayarlar�")]
-    [SerializeField] private Transform playerCamera; // Oyuncunun i�indeki kamera
-    [SerializeField] private float mouseSensitivity = 100f; // Fare hassasiyeti
+    [Header("Kamera Ayarları")]
+    [SerializeField] private Transform playerCamera; 
+    [SerializeField] private float mouseSensitivity = 100f; 
 
     [Header("Etkileşim ve UI Ayarları")]
-    [SerializeField] private float interactionDistance = 3f; // Etkileşim mesafesi
-    [SerializeField] private GameObject crosshairUI; // Ekranın ortasındaki nokta
-    [SerializeField] private TMP_Text interactionTextUI; // Etkileşime Geç yazısı
+    [SerializeField] private float interactionDistance = 3f; 
+    [SerializeField] private GameObject crosshairUI; 
+    [SerializeField] private TMP_Text interactionTextUI; 
 
     private float xRotation = 0f;
     private CharacterController controller;
     private Vector3 velocity;
+        public bool canMove = true;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
-
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    // CorridorManager'dan çağrılacak UI açma/kapama fonksiyonu
     public void ToggleInteractionUI(bool isActive)
     {
         crosshairUI.SetActive(isActive);
-        interactionTextUI.gameObject.SetActive(false); // Yazı her zaman kapalı başlar
+        interactionTextUI.gameObject.SetActive(false); 
     }
 
     void Update()
     {
+        // 1. FARE HAREKETİ: Her zaman serbest
         MouseLook();
-        Move();
-        HandleInteraction();
+
+        // 2. YERÇEKİMİ VE ZEMİN KONTROLÜ: 
+        // canMove'dan bağımsız olarak HER ZAMAN çalışmalı ki yere gömülmeyesin!
+        ApplyGravity();
+
+        // 3. YÜRÜME VE ETKİLEŞİM: Sadece kilit açıkken çalışır
+        if (canMove)
+        {
+            Move();
+            HandleInteraction();
+        }
     }
 
-    private void MouseLook()
+    private void ApplyGravity()
     {
-        // Farenin X ve Y eksenindeki hareketlerini klasik Input ile al
-        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
-        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
-
-        // Yukar�/a�a�� bakma i�lemini hesapla ve 90 derecelik a��yla s�n�rla 
-        xRotation -= mouseY;
-        xRotation = Mathf.Clamp(xRotation, -90f, 90f);
-
-        // Kameray� yukar�/a�a�� d�nd�r
-        playerCamera.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
-
-        // Karakterin t�m bedenini sa�a/sola d�nd�r
-        transform.Rotate(Vector3.up * mouseX);
-    }
-
-    private void Move()
-    {
-        // Yere de�iyorsak ve yer�ekimi ivmesi birikmi�se, onu s�f�rla
+        // Yere değiyorsak biriken yerçekimini sıfırla
         if (controller.isGrounded && velocity.y < 0)
         {
             velocity.y = -2f;
         }
 
-        // WASD Girdilerini Al
-        float x = Input.GetAxis("Horizontal");
-        float z = Input.GetAxis("Vertical");
-
-        // Shift tu�una bas�l� tutuluyorsa ko�ma h�z�n�, yoksa y�r�me h�z�n� kullan 
-        bool isRunning = Input.GetKey(KeyCode.LeftShift);
-        float currentSpeed = isRunning ? runSpeed : walkSpeed;
-
-        // Karakterin bakt��� y�ne do�ru hareket vekt�r�n� olu�tur
-        Vector3 move = transform.right * x + transform.forward * z;
-        controller.Move(move * currentSpeed * Time.deltaTime);
-
-        // Yer�ekimini uygula
+        // Yerçekimini uygula
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
     }
 
+    private void Move()
+    {
+        // WASD Girdilerini Al
+        float x = Input.GetAxis("Horizontal");
+        float z = Input.GetAxis("Vertical");
+
+        bool isRunning = Input.GetKey(KeyCode.LeftShift);
+        float currentSpeed = isRunning ? runSpeed : walkSpeed;
+
+        // Karakterin baktığı yöne doğru yatay hareket
+        Vector3 move = transform.right * x + transform.forward * z;
+        controller.Move(move * currentSpeed * Time.deltaTime);
+    }
+
+    private void MouseLook()
+    {
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
+
+        xRotation -= mouseY;
+        xRotation = Mathf.Clamp(xRotation, -90f, 90f);
+
+        playerCamera.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+        transform.Rotate(Vector3.up * mouseX);
+    }
+
+    // private void Move()
+    // {
+    //     if (controller.isGrounded && velocity.y < 0)
+    //     {
+    //         velocity.y = -2f;
+    //     }
+
+    //     float x = Input.GetAxis("Horizontal");
+    //     float z = Input.GetAxis("Vertical");
+
+    //     bool isRunning = Input.GetKey(KeyCode.LeftShift);
+    //     float currentSpeed = isRunning ? runSpeed : walkSpeed;
+
+    //     Vector3 move = transform.right * x + transform.forward * z;
+    //     controller.Move(move * currentSpeed * Time.deltaTime);
+
+    //     velocity.y += gravity * Time.deltaTime;
+    //     controller.Move(velocity * Time.deltaTime);
+    // }
+
     private void HandleInteraction()
     {
-        // Eğer crosshair aktif değilse (yani koridordaysak) hiç ışın yollama, yorma.
         if (!crosshairUI.activeSelf) return;
 
         RaycastHit hit;
         if (Physics.SphereCast(playerCamera.position, 0.3f, playerCamera.forward, out hit, interactionDistance))
         {
-            // Eğer ışın etkileşime girilebilir bir objeye çarpıyorsa
             if (hit.collider.CompareTag("Interactable"))
             {
-                interactionTextUI.gameObject.SetActive(true); // Yazıyı GÖSTER
+                interactionTextUI.gameObject.SetActive(true); 
                 
-                // Oyuncu E'ye basarsa etkileşimi tetikle
                 if (Input.GetKeyDown(KeyCode.E))
                 {
                     hit.collider.GetComponent<InteractableObject>()?.Interact();
@@ -106,12 +129,12 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
-                interactionTextUI.gameObject.SetActive(false); // Başka objeye bakıyorsa GİZLE
+                interactionTextUI.gameObject.SetActive(false); 
             }
         }
         else
         {
-            interactionTextUI.gameObject.SetActive(false); // Boşluğa bakıyorsa GİZLE
+            interactionTextUI.gameObject.SetActive(false); 
         }
     }
 }
