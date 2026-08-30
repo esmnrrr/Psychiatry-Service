@@ -1,7 +1,11 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class AnomalyManager : MonoBehaviour
 {
+    [Header("Anomali Listesi")]
+    [SerializeField] private List<GameObject> anomalyList = new List<GameObject>();
+
     [Header("Zar Ayarları")]
     [SerializeField] private int baseAnomalyChance = 20; // Başlangıç ihtimali %20
     private int currentAnomalyChance;
@@ -12,6 +16,7 @@ public class AnomalyManager : MonoBehaviour
 
     private int consecutiveAnomalies = 0;
     private int consecutiveEmpties = 0;
+    private int lastAnomalyIndex = -1; 
 
     private void Start()
     {
@@ -65,5 +70,32 @@ public class AnomalyManager : MonoBehaviour
         consecutiveAnomalies = 0;
         currentAnomalyChance += 20; // Her boş koridorda ihtimali %20 artır (40 -> 60 -> 80 vb.)
         Debug.Log("🎲 ZAR SONUCU: BOŞ KORİDOR. Bir sonraki anomali ihtimali: %" + currentAnomalyChance);
+    }
+
+    public void SelectRandomAnomaly()
+    {
+        // Liste henüz boşsa Unity'nin çökmemesi için ekstra bir güvenlik kilidi
+        if (anomalyList == null || anomalyList.Count == 0) return;
+
+        int randomIndex = Random.Range(0, anomalyList.Count);
+
+        if (anomalyList.Count > 1)
+        {
+            while (randomIndex == lastAnomalyIndex)
+            {
+                randomIndex = Random.Range(0, anomalyList.Count);
+            }
+        }
+
+        lastAnomalyIndex = randomIndex;
+        anomalyList[randomIndex].SetActive(true); 
+    }
+
+    public void ClearAllAnomalies()
+    {
+        foreach (GameObject obj in anomalyList)
+        {
+            if (obj != null) obj.SetActive(false);
+        }
     }
 }
