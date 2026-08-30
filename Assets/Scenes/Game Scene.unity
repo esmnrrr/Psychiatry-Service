@@ -1513,7 +1513,7 @@ GameObject:
   - component: {fileID: 533180799}
   - component: {fileID: 533180798}
   m_Layer: 0
-  m_Name: Global Volume
+  m_Name: Atmosphere_Denial
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1535,7 +1535,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: 10fc4df2da32a41aaa32d77bc913491c, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 8580475aab1faa34da2a675e138231ca, type: 2}
 --- !u!4 &533180799
 Transform:
   m_ObjectHideFlags: 0
@@ -5313,7 +5313,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!108 &1962365730
 Light:
   m_ObjectHideFlags: 0
@@ -6556,7 +6556,6 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1810770322}
-  - {fileID: 533180799}
   - {fileID: 1962365731}
   - {fileID: 926530137}
   - {fileID: 2028435026}
@@ -6571,3 +6570,4 @@ SceneRoots:
   - {fileID: 1021087411}
   - {fileID: 15402499}
   - {fileID: 362862767}
+  - {fileID: 533180799}
