@@ -16,10 +16,17 @@ public class SilhouetteManager : MonoBehaviour
 
     private void Start()
     {
-        // OBSERVER PATTERN: GameManager'daki 'Yanlış Karar' sinyaline abone oluyoruz!
+        // OBSERVER PATTERN: GameManager'daki 'Yanlış Karar' sinyaline abone oluyoruz
         if (GameManager.Instance != null)
         {
             GameManager.Instance.OnWrongDecision += HandleWrongDecision;
+        }
+
+        // Oyun başlar başlamaz dumanı manuel olarak ateşle!
+        ParticleSystem[] particles = GetComponentsInChildren<ParticleSystem>();
+        foreach(ParticleSystem p in particles)
+        {
+            p.Play(true);
         }
     }
 
@@ -35,11 +42,8 @@ public class SilhouetteManager : MonoBehaviour
     // CorridorManager her ışınlanma yaptığında bu fonksiyonu çağıracak
     public void RepositionBehindPlayer(Transform startPoint)
     {
-        // 1. DOĞRU MATEMATİK: Uzaktan başla (15m), hata yaptıkça mesafeyi azalt (yaklaş)!
-        // 0 Hata = 15 metre, 1 Hata = 11 metre, 2 Hata = 7 metre.
+        // 1. DOĞRU MATEMATİK
         float currentDistance = baseDistance - (wrongCount * approachStep); 
-
-        // Güvenlik: Canan en fazla 2 metre dibine kadar girebilsin (içinden geçmesin)
         currentDistance = Mathf.Max(currentDistance, 2f);
 
         // 2. Yönü yere paralel hale getir
@@ -47,25 +51,30 @@ public class SilhouetteManager : MonoBehaviour
         flatForward.y = 0; 
         flatForward.Normalize();
         
-        // 3. Pozisyonu uygula
+        // KAYBOLAN SATIRLAR GERİ GELDİ: spawnPos'u burada tanımlayıp hesaplıyoruz!
         Vector3 spawnPos = startPoint.position + (flatForward * currentDistance);
-        
         spawnPos.y = startPoint.position.y; 
+
+        // 3. Pozisyonu uygula
         transform.position = spawnPos;
-        
+
         // 4. Silüet her zaman oyuncuya (sana) baksın
         Vector3 lookPos = player.position;
         lookPos.y = transform.position.y; 
         transform.LookAt(lookPos);
 
+        // 5. TÜM DUMANLARI ZORLA SIFIRLA VE BAŞLAT
         ParticleSystem[] particles = GetComponentsInChildren<ParticleSystem>();
-        foreach(ParticleSystem ps in particles)
+        foreach(ParticleSystem p in particles)
         {
-            ps.Clear(); // Uzayan bozuk parçacıkları siler
-            ps.Play();  // Efekti baştan başlatır
+            // Önce dumanı tamamen durdur ve hafızadaki ışınlanma izlerini yok et
+            p.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            
+            // Canan yeni yerine oturduktan sonra dumanı tertemiz başlat
+            p.Play(true);
         }
 
-        // 5. Eğer hata sayısı eşik değerine ulaştıysa jump scare başlat
+        // 6. Eğer hata sayısı eşik değerine ulaştıysa jump scare başlat
         if (wrongCount >= currentFatalMistake)
         {
             StartCoroutine(JumpScareRoutine());
@@ -91,7 +100,7 @@ public class SilhouetteManager : MonoBehaviour
     {
         PlayerController pController = player.GetComponent<PlayerController>(); 
         
-        // YENİ SİSTEM: Scripti tamamen KAPATMIYORUZ, sadece yürüme/etkileşim kilidini açıyoruz!
+        // Yürüme/etkileşim kilidini aç
         if (pController != null) pController.canMove = false; 
 
         // 1. ÜZERİNE KAYMA AŞAMASI
@@ -105,7 +114,6 @@ public class SilhouetteManager : MonoBehaviour
             float shakeX = Random.Range(-0.05f, 0.05f);
             float floatY = Mathf.Sin(elapsed * 30f) * 0.1f; 
 
-            // Canan'ın hedefinin yüksekliğini kendi yüksekliğine (zemine) sabitliyoruz
             Vector3 targetPlayerPos = player.position;
             targetPlayerPos.y = startPos.y; 
 

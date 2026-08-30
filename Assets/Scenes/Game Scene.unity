@@ -6057,64 +6057,8 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: ColorModule.enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: NoiseModule.enabled
+      propertyPath: playOnAwake
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: RotationModule.enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: ColorModule.gradient.maxGradient.atime1
-      value: 32768
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: ColorModule.gradient.maxGradient.atime2
-      value: 65535
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: ColorModule.gradient.maxGradient.key0.a
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: ColorModule.gradient.maxGradient.key2.a
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: ColorModule.gradient.maxGradient.m_ColorSpace
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: ColorModule.gradient.maxGradient.m_NumAlphaKeys
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[0].inSlope
-      value: 0.005576218
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[1].inSlope
-      value: 0.063213296
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[0].outSlope
-      value: 0.005576218
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[1].inWeight
-      value: 0.1671983
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[1].outSlope
-      value: 0.063213296
-      objectReference: {fileID: 0}
-    - target: {fileID: 3259571823201801774, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[0].outWeight
-      value: 0.14578585
       objectReference: {fileID: 0}
     - target: {fileID: 5147795200948186632, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
       propertyPath: m_Name
@@ -6128,10 +6072,6 @@ PrefabInstance:
       propertyPath: jumpScareImage
       value: 
       objectReference: {fileID: 1483419083}
-    - target: {fileID: 5493112652614497458, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.1
-      objectReference: {fileID: 0}
     - target: {fileID: 5493112652614497458, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.5
@@ -6171,10 +6111,6 @@ PrefabInstance:
     - target: {fileID: 5493112652614497458, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7781617185741192004, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
