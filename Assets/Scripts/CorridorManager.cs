@@ -26,10 +26,8 @@ public class CorridorManager : MonoBehaviour
     [Header("Anomali Objeleri")]
     [SerializeField] private GameObject[] anomalyObjects;
 
-    [Header("Fade Ayarları")]
-    [SerializeField] private FadeScreen fadeScreen; 
-    [SerializeField] private float fadeOutTime = 0.3f;
-    [SerializeField] private float fadeInTime = 0.3f;
+    [Header("Silüet Ayarları")]
+    [SerializeField] private Transform silhouetteAnchorPoint; 
 
     private void Start()
     {
@@ -64,7 +62,7 @@ public class CorridorManager : MonoBehaviour
 
         decisionMadeThisLoop = true;
         
-        // YENİ EKLENEN SATIR: Karar verildikten sonra ışınlanma sistemini tetikle!
+        //Karar verildikten sonra ışınlanma sistemini tetikle!
         OnDoorB_Entered(); 
     }
 
@@ -77,17 +75,17 @@ public class CorridorManager : MonoBehaviour
 
         decisionMadeThisLoop = true;
         
-        // YENİ EKLENEN SATIR: Karar verildikten sonra ışınlanma sistemini tetikle!
+        //Karar verildikten sonra ışınlanma sistemini tetikle!
         OnDoorB_Entered(); 
     }
 
     // =========================================================
-    // 2. AŞAMA: KAPI B (SİYAH EKRAN VE ASIL IŞINLANMA BURADA)
+    // 2. AŞAMA: KAPI B (SİYAH EKRAN VE ASIL IŞINLANMA)
     // =========================================================
     
     public void OnDoorB_Entered()
     {
-        // GDD Kuralı: Sayaç 6 olduysa bir sonraki evrenin etkileşim odasına yolla
+        // Sayaç 6 olduysa bir sonraki evrenin etkileşim odasına yolla
         if (GameManager.Instance.correctDecisionCount == 6)
         {
             int currentLevelIndex = (int)GameManager.Instance.currentLevel;
@@ -114,17 +112,19 @@ public class CorridorManager : MonoBehaviour
             {
                 // GDD Kuralı: Silüet oyuncunun arkasında belirir
                 if (silhouetteManager != null && silhouetteManager.gameObject.activeInHierarchy)
-                    silhouetteManager.RepositionBehindPlayer(mainRoomSpawnPoint);
+                {
+                    silhouetteManager.RepositionBehindPlayer(silhouetteAnchorPoint);
+                }
             }));
         }
     }
 
     // --- IŞINLANMA SİSTEMİ ---
 
-    private IEnumerator TeleportWithFade(Transform targetPoint, System.Action onBlackScreen = null)
+    private IEnumerator TeleportWithFade(Transform targetPoint, System.Action onTeleport = null)
     {
-        yield return fadeScreen.FadeOut(fadeOutTime); // Ekran kararır
-
+        // Ekran kararma (FadeOut) satırını sildik, kusursuz ve anlık ışınlanmaya geçtik.
+        
         CharacterController cc = player.GetComponent<CharacterController>();
         cc.enabled = false;
 
@@ -133,10 +133,10 @@ public class CorridorManager : MonoBehaviour
         Physics.SyncTransforms();
         cc.enabled = true;
 
-        onBlackScreen?.Invoke(); 
+        onTeleport?.Invoke(); 
 
-        yield return new WaitForSeconds(0.05f); 
-        yield return fadeScreen.FadeIn(fadeInTime); // Işık geri gelir
+        // Coroutine hata vermesin diye frame atlayıp işlemi bitiriyoruz.
+        yield return null; 
     }
 
     // Yeni bölüm başlarken çağrılır
