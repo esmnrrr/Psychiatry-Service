@@ -13,8 +13,8 @@ public class CorridorManager : MonoBehaviour
     private bool decisionMadeThisLoop = false; 
 
     [Header("Quad Tabelalar")]
-    [SerializeField] private MeshRenderer[] signRenderers; // Sahnedeki Quad objelerinin MeshRenderer'ları
-    [SerializeField] private Texture2D[] signTextures; // Canva'dan indirdiğin 0'dan 6'ya kadar olan 7 adet JPEG görseli 
+    [SerializeField] private MeshRenderer[] signRenderers; 
+    [SerializeField] private Texture2D[] signTextures; 
 
     [Header("Etkileşim Odaları Işınlanma Noktaları")]
     [SerializeField] private Transform[] roomSpawnPoints; 
@@ -29,7 +29,6 @@ public class CorridorManager : MonoBehaviour
 
     private void Start()
     {
-        // 1. ÖĞRETİCİ TUR KONTROLÜ
         if (!GameManager.Instance.isTutorialCompleted)
         {
             hasAnomaly = false;
@@ -56,7 +55,7 @@ public class CorridorManager : MonoBehaviour
         else GameManager.Instance.RegisterCorrectDecision();
 
         decisionMadeThisLoop = true;
-        OnDoorB_Entered(sourceTrigger); 
+        OnDoorB_Entered(sourceTrigger, mainRoomSpawnPoint); // İleri gidildiğinde A'ya döner
     }
 
     public void OnDoorA_BackwardEntered(Transform sourceTrigger) 
@@ -67,10 +66,10 @@ public class CorridorManager : MonoBehaviour
         else GameManager.Instance.RegisterWrongDecision();
 
         decisionMadeThisLoop = true;
-        OnDoorB_Entered(sourceTrigger); 
+        OnDoorB_Entered(sourceTrigger, mainRoomSpawnPoint); // Geri dönüldüğünde E'ye döner
     }
 
-    public void OnDoorB_Entered(Transform sourceTrigger)
+    public void OnDoorB_Entered(Transform sourceTrigger, Transform targetSpawnPoint) // Hedef parametresi eklendi
     {
         if (GameManager.Instance.correctDecisionCount == 6)
         {
@@ -93,7 +92,7 @@ public class CorridorManager : MonoBehaviour
             
             UpdateSigns(); 
 
-            StartCoroutine(TeleportPlayer(sourceTrigger, mainRoomSpawnPoint, () =>
+            StartCoroutine(TeleportPlayer(sourceTrigger, targetSpawnPoint, () => // Artık dinamik hedefe gidiyor
             {
                 if (silhouetteManager != null && silhouetteManager.gameObject.activeInHierarchy)
                 {
@@ -110,17 +109,14 @@ public class CorridorManager : MonoBehaviour
 
         if (sourcePoint != null)
         {
-            // 1. BAĞIL POZİSYON HESABI: Oyuncu tetikleyicinin ne kadar sağında/solunda?
             Vector3 relativePosition = sourcePoint.InverseTransformPoint(player.position);
             player.position = targetPoint.TransformPoint(relativePosition);
 
-            // 2. BAĞIL ROTASYON HESABI: Oyuncunun baktığı açıyı hedef noktaya göre koru
             Quaternion relativeRotation = Quaternion.Inverse(sourcePoint.rotation) * player.rotation;
             player.rotation = targetPoint.rotation * relativeRotation;
         }
         else
         {
-            // Eğer bir tetikleyici referansı yoksa standart merkez ışınlanması uygula
             player.position = targetPoint.position;
             player.rotation = targetPoint.rotation;
         }
@@ -146,7 +142,6 @@ public class CorridorManager : MonoBehaviour
         player.GetComponent<PlayerController>().ToggleInteractionUI(false);
         decisionMadeThisLoop = false; 
 
-        // Eksik olan 'null' parametresi buraya eklendi
         StartCoroutine(TeleportPlayer(null, mainRoomSpawnPoint));
     }
 
@@ -154,7 +149,6 @@ public class CorridorManager : MonoBehaviour
     {
         if (signRenderers == null || signTextures == null) return;
 
-        // Sayacın 0 ile 6 arasında olduğundan emin olalım
         int score = GameManager.Instance.correctDecisionCount;
         if (score >= 0 && score < signTextures.Length)
         {
@@ -162,7 +156,6 @@ public class CorridorManager : MonoBehaviour
             {
                 if (renderer != null)
                 {
-                    // Quad'ın üzerindeki resmi, mevcut skora ait JPEG ile değiştir
                     renderer.material.mainTexture = signTextures[score];
                 }
             }
