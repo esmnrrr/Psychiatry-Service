@@ -12,8 +12,9 @@ public class CorridorManager : MonoBehaviour
     public bool hasAnomaly = false;
     private bool decisionMadeThisLoop = false; 
 
-    [Header("Tabelalar (UI)")]
-    [SerializeField] private TMP_Text[] scoreSigns; 
+    [Header("Quad Tabelalar")]
+    [SerializeField] private MeshRenderer[] signRenderers; // Sahnedeki Quad objelerinin MeshRenderer'ları
+    [SerializeField] private Texture2D[] signTextures; // Canva'dan indirdiğin 0'dan 6'ya kadar olan 7 adet JPEG görseli 
 
     [Header("Etkileşim Odaları Işınlanma Noktaları")]
     [SerializeField] private Transform[] roomSpawnPoints; 
@@ -151,10 +152,20 @@ public class CorridorManager : MonoBehaviour
 
     private void UpdateSigns()
     {
-        if (scoreSigns == null) return;
-        foreach (var sign in scoreSigns)
+        if (signRenderers == null || signTextures == null) return;
+
+        // Sayacın 0 ile 6 arasında olduğundan emin olalım
+        int score = GameManager.Instance.correctDecisionCount;
+        if (score >= 0 && score < signTextures.Length)
         {
-            if (sign != null) sign.text = GameManager.Instance.correctDecisionCount.ToString();
+            foreach (var renderer in signRenderers)
+            {
+                if (renderer != null)
+                {
+                    // Quad'ın üzerindeki resmi, mevcut skora ait JPEG ile değiştir
+                    renderer.material.mainTexture = signTextures[score];
+                }
+            }
         }
     }
 }
