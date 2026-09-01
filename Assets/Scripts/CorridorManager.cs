@@ -26,31 +26,28 @@ public class CorridorManager : MonoBehaviour
     [Header("Silüet Ayarları")]
     [SerializeField] private Transform silhouetteAnchorPoint; 
 
-    [Header("UI Yöneticileri")]
-    public FadeScreen fadeScreen;
-
     private void Start()
     {
         // 1. ÖĞRETİCİ TUR KONTROLÜ
         if (!GameManager.Instance.isTutorialCompleted)
         {
             hasAnomaly = false;
-            anomalyManager.ClearAllAnomalies(); // Temizlik işi artık AnomalyManager'da!
+            anomalyManager.ClearAllAnomalies(); 
             Debug.Log("Oyun öğretici turda başladı. Anomali yok.");
         }
         else
         {
             anomalyManager.ClearAllAnomalies();
-            hasAnomaly = anomalyManager.RollForAnomaly(); // Zarı at
+            hasAnomaly = anomalyManager.RollForAnomaly(); 
             
-            if (hasAnomaly) anomalyManager.SelectRandomAnomaly(); // Zar anomali derse seç
+            if (hasAnomaly) anomalyManager.SelectRandomAnomaly(); 
         }
         
         decisionMadeThisLoop = false; 
         UpdateSigns(); 
     }
 
-    public void OnDoorA_ForwardEntered() 
+    public void OnDoorA_ForwardEntered(Transform sourceTrigger) 
     {
         if (decisionMadeThisLoop) return;
 
@@ -58,10 +55,10 @@ public class CorridorManager : MonoBehaviour
         else GameManager.Instance.RegisterCorrectDecision();
 
         decisionMadeThisLoop = true;
-        OnDoorB_Entered(); 
+        OnDoorB_Entered(sourceTrigger); 
     }
 
-    public void OnDoorA_BackwardEntered() 
+    public void OnDoorA_BackwardEntered(Transform sourceTrigger) 
     {
         if (decisionMadeThisLoop) return;
 
@@ -69,17 +66,17 @@ public class CorridorManager : MonoBehaviour
         else GameManager.Instance.RegisterWrongDecision();
 
         decisionMadeThisLoop = true;
-        OnDoorB_Entered(); 
+        OnDoorB_Entered(sourceTrigger); 
     }
 
-    public void OnDoorB_Entered()
+    public void OnDoorB_Entered(Transform sourceTrigger)
     {
         if (GameManager.Instance.correctDecisionCount == 6)
         {
             int currentLevelIndex = (int)GameManager.Instance.currentLevel;
             interactionRooms[currentLevelIndex].SetActive(true);
 
-            StartCoroutine(TeleportWithFade(roomSpawnPoints[currentLevelIndex], () =>
+            StartCoroutine(TeleportPlayer(sourceTrigger, roomSpawnPoints[currentLevelIndex], () =>
             {
                 player.GetComponent<PlayerController>().ToggleInteractionUI(true);
                 anomalyManager.ClearAllAnomalies();
@@ -90,13 +87,12 @@ public class CorridorManager : MonoBehaviour
             decisionMadeThisLoop = false;
             anomalyManager.ClearAllAnomalies();
             
-            // YENİ SİSTEM: Tüm anomali kararları tek bir merkezden verilir
             hasAnomaly = anomalyManager.RollForAnomaly();
             if (hasAnomaly) anomalyManager.SelectRandomAnomaly();
             
             UpdateSigns(); 
 
-            StartCoroutine(TeleportWithFade(mainRoomSpawnPoint, () =>
+            StartCoroutine(TeleportPlayer(sourceTrigger, mainRoomSpawnPoint, () =>
             {
                 if (silhouetteManager != null && silhouetteManager.gameObject.activeInHierarchy)
                 {
@@ -106,59 +102,34 @@ public class CorridorManager : MonoBehaviour
         }
     }
 
-    private IEnumerator TeleportWithFade(Transform targetPoint, System.Action onTeleport = null)
+    private IEnumerator TeleportPlayer(Transform sourcePoint, Transform targetPoint, System.Action onTeleport = null)
     {
         CharacterController cc = player.GetComponent<CharacterController>();
-        
-        // 1. Motoru kapat
         cc.enabled = false;
 
-        // 2. Yeni yere taşı ve pozisyonu Unity'ye zorla işlet
-        player.position = targetPoint.position;
-        player.rotation = targetPoint.rotation;
+        if (sourcePoint != null)
+        {
+            // 1. BAĞIL POZİSYON HESABI: Oyuncu tetikleyicinin ne kadar sağında/solunda?
+            Vector3 relativePosition = sourcePoint.InverseTransformPoint(player.position);
+            player.position = targetPoint.TransformPoint(relativePosition);
+
+            // 2. BAĞIL ROTASYON HESABI: Oyuncunun baktığı açıyı hedef noktaya göre koru
+            Quaternion relativeRotation = Quaternion.Inverse(sourcePoint.rotation) * player.rotation;
+            player.rotation = targetPoint.rotation * relativeRotation;
+        }
+        else
+        {
+            // Eğer bir tetikleyici referansı yoksa standart merkez ışınlanması uygula
+            player.position = targetPoint.position;
+            player.rotation = targetPoint.rotation;
+        }
+
         Physics.SyncTransforms();
-
-        // 3. HATA ÇÖZÜMÜ: Motoru 1 kare beklemeden HEMEN aç
         cc.enabled = true;
-
-        // 4. Şimdi 1 kare bekle ki her şey yerine otursun
         yield return null; 
         
         onTeleport?.Invoke(); 
     }
-
-    // private IEnumerator TeleportWithFade(Transform targetPoint, System.Action onTeleport = null)
-    // {
-    //     // 1. Işınlanmadan ÖNCE ekranı karart (0.5 saniyede kararır, kod bitene kadar bekler)
-    //     if (fadeScreen != null) 
-    //     {
-    //         yield return StartCoroutine(fadeScreen.FadeOut(0.5f));
-    //     }
-
-    //     CharacterController cc = player.GetComponent<CharacterController>();
-        
-    //     // 2. Motoru kapat
-    //     cc.enabled = false;
-
-    //     // 3. Yeni yere taşı ve pozisyonu Unity'ye zorla işlet
-    //     player.position = targetPoint.position;
-    //     player.rotation = targetPoint.rotation;
-    //     Physics.SyncTransforms();
-
-    //     // 4. HATA ÇÖZÜMÜ: Motoru 1 kare beklemeden HEMEN aç
-    //     cc.enabled = true;
-
-    //     // 5. Şimdi 1 kare bekle ki her şey yerine otursun
-    //     yield return null; 
-        
-    //     onTeleport?.Invoke(); 
-
-    //     // 6. Işınlanma BİTTİKTEN SONRA ekranı aydınlat (0.5 saniyede geri açılır)
-    //     if (fadeScreen != null) 
-    //     {
-    //         yield return StartCoroutine(fadeScreen.FadeIn(0.5f));
-    //     }
-    // }
 
     public void TeleportToCorridorStart() 
     {
@@ -174,7 +145,8 @@ public class CorridorManager : MonoBehaviour
         player.GetComponent<PlayerController>().ToggleInteractionUI(false);
         decisionMadeThisLoop = false; 
 
-        StartCoroutine(TeleportWithFade(mainRoomSpawnPoint));
+        // Eksik olan 'null' parametresi buraya eklendi
+        StartCoroutine(TeleportPlayer(null, mainRoomSpawnPoint));
     }
 
     private void UpdateSigns()
