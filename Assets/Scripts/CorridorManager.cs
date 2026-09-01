@@ -26,6 +26,9 @@ public class CorridorManager : MonoBehaviour
     [Header("Silüet Ayarları")]
     [SerializeField] private Transform silhouetteAnchorPoint; 
 
+    [Header("UI Yöneticileri")]
+    public FadeScreen fadeScreen;
+
     private void Start()
     {
         // 1. ÖĞRETİCİ TUR KONTROLÜ
@@ -123,6 +126,39 @@ public class CorridorManager : MonoBehaviour
         
         onTeleport?.Invoke(); 
     }
+
+    // private IEnumerator TeleportWithFade(Transform targetPoint, System.Action onTeleport = null)
+    // {
+    //     // 1. Işınlanmadan ÖNCE ekranı karart (0.5 saniyede kararır, kod bitene kadar bekler)
+    //     if (fadeScreen != null) 
+    //     {
+    //         yield return StartCoroutine(fadeScreen.FadeOut(0.5f));
+    //     }
+
+    //     CharacterController cc = player.GetComponent<CharacterController>();
+        
+    //     // 2. Motoru kapat
+    //     cc.enabled = false;
+
+    //     // 3. Yeni yere taşı ve pozisyonu Unity'ye zorla işlet
+    //     player.position = targetPoint.position;
+    //     player.rotation = targetPoint.rotation;
+    //     Physics.SyncTransforms();
+
+    //     // 4. HATA ÇÖZÜMÜ: Motoru 1 kare beklemeden HEMEN aç
+    //     cc.enabled = true;
+
+    //     // 5. Şimdi 1 kare bekle ki her şey yerine otursun
+    //     yield return null; 
+        
+    //     onTeleport?.Invoke(); 
+
+    //     // 6. Işınlanma BİTTİKTEN SONRA ekranı aydınlat (0.5 saniyede geri açılır)
+    //     if (fadeScreen != null) 
+    //     {
+    //         yield return StartCoroutine(fadeScreen.FadeIn(0.5f));
+    //     }
+    // }
 
     public void TeleportToCorridorStart() 
     {
