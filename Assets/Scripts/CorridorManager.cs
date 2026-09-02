@@ -47,28 +47,6 @@ public class CorridorManager : MonoBehaviour
         UpdateSigns(); 
     }
 
-    // public void OnDoorA_ForwardEntered(Transform sourceTrigger) 
-    // {
-    //     if (decisionMadeThisLoop) return;
-
-    //     if (hasAnomaly) GameManager.Instance.RegisterWrongDecision();
-    //     else GameManager.Instance.RegisterCorrectDecision();
-
-    //     decisionMadeThisLoop = true;
-    //     OnDoorB_Entered(sourceTrigger, mainRoomSpawnPoint); // İleri gidildiğinde A'ya döner
-    // }
-
-    // public void OnDoorA_BackwardEntered(Transform sourceTrigger) 
-    // {
-    //     if (decisionMadeThisLoop) return;
-
-    //     if (hasAnomaly) GameManager.Instance.RegisterCorrectDecision();
-    //     else GameManager.Instance.RegisterWrongDecision();
-
-    //     decisionMadeThisLoop = true;
-    //     OnDoorB_Entered(sourceTrigger, mainRoomSpawnPoint); // Geri dönüldüğünde E'ye döner
-    // }
-
     public void OnDoorA_ForwardEntered(Transform sourceTrigger) 
     {
         if (decisionMadeThisLoop) return;
@@ -90,39 +68,6 @@ public class CorridorManager : MonoBehaviour
         decisionMadeThisLoop = true;
         OnDoorB_Entered(sourceTrigger, mainRoomSpawnPoint, true); // geri: flip uygulanıyor
     }
-
-    // public void OnDoorB_Entered(Transform sourceTrigger, Transform targetSpawnPoint) // Hedef parametresi eklendi
-    // {
-    //     if (GameManager.Instance.correctDecisionCount == 6)
-    //     {
-    //         int currentLevelIndex = (int)GameManager.Instance.currentLevel;
-    //         interactionRooms[currentLevelIndex].SetActive(true);
-
-    //         StartCoroutine(TeleportPlayer(sourceTrigger, roomSpawnPoints[currentLevelIndex], () =>
-    //         {
-    //             player.GetComponent<PlayerController>().ToggleInteractionUI(true);
-    //             anomalyManager.ClearAllAnomalies();
-    //         }));
-    //     }
-    //     else
-    //     {
-    //         decisionMadeThisLoop = false;
-    //         anomalyManager.ClearAllAnomalies();
-            
-    //         hasAnomaly = anomalyManager.RollForAnomaly();
-    //         if (hasAnomaly) anomalyManager.SelectRandomAnomaly();
-            
-    //         UpdateSigns(); 
-
-    //         StartCoroutine(TeleportPlayer(sourceTrigger, targetSpawnPoint, () => // Artık dinamik hedefe gidiyor
-    //         {
-    //             if (silhouetteManager != null && silhouetteManager.gameObject.activeInHierarchy)
-    //             {
-    //                 silhouetteManager.RepositionBehindPlayer(silhouetteAnchorPoint);
-    //             }
-    //         }));
-    //     }
-    // }
 
     public void OnDoorB_Entered(Transform sourceTrigger, Transform targetSpawnPoint, bool flip180 = false)
     {
@@ -156,32 +101,6 @@ public class CorridorManager : MonoBehaviour
             }));
         }
     }
-
-    // private IEnumerator TeleportPlayer(Transform sourcePoint, Transform targetPoint, System.Action onTeleport = null)
-    // {
-    //     CharacterController cc = player.GetComponent<CharacterController>();
-    //     cc.enabled = false;
-
-    //     if (sourcePoint != null)
-    //     {
-    //         Vector3 relativePosition = sourcePoint.InverseTransformPoint(player.position);
-    //         player.position = targetPoint.TransformPoint(relativePosition);
-
-    //         Quaternion relativeRotation = Quaternion.Inverse(sourcePoint.rotation) * player.rotation;
-    //         player.rotation = targetPoint.rotation * relativeRotation;
-    //     }
-    //     else
-    //     {
-    //         player.position = targetPoint.position;
-    //         player.rotation = targetPoint.rotation;
-    //     }
-
-    //     Physics.SyncTransforms();
-    //     cc.enabled = true;
-    //     yield return null; 
-        
-    //     onTeleport?.Invoke(); 
-    // }
 
     private IEnumerator TeleportPlayer(Transform sourcePoint, Transform targetPoint, bool flip180 = false, System.Action onTeleport = null)
     {
