@@ -1229,6 +1229,74 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3438436343001306077, guid: 02d1d5ae441a5664c8b1c837bc2cd5bd, type: 3}
   m_PrefabInstance: {fileID: 237119692}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &247087394
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 247087395}
+  - component: {fileID: 247087398}
+  - component: {fileID: 247087396}
+  m_Layer: 0
+  m_Name: Stage_Prep_Trigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &247087395
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 247087394}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -10, y: 1.5, z: -1.5}
+  m_LocalScale: {x: 3, y: 3, z: 0.40000004}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 824607828}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!114 &247087396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 247087394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ddf0052c4ecc34485060865cde01e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StagePrepTrigger
+  isForwardDirection: 0
+  doorToLock: {fileID: 1498869607}
+--- !u!65 &247087398
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 247087394}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 0.2}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &271941375
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1784,7 +1852,6 @@ GameObject:
   - component: {fileID: 343997193}
   - component: {fileID: 343997194}
   - component: {fileID: 343997195}
-  - component: {fileID: 343997196}
   m_Layer: 0
   m_Name: Trigger_Teleport_Backward
   m_TagString: Untagged
@@ -1801,8 +1868,8 @@ Transform:
   m_GameObject: {fileID: 343997192}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -12.000259, y: 1.5, z: -1.5}
-  m_LocalScale: {x: 3, y: 3, z: 0.40000004}
+  m_LocalPosition: {x: -12, y: 1.5, z: -1.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 824607828}
@@ -1826,7 +1893,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 0.2}
+  m_Size: {x: 4, y: 3, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &343997195
 MonoBehaviour:
@@ -1841,20 +1908,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransportTrigger
   targetDestination: {fileID: 1921786846}
---- !u!114 &343997196
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 343997192}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88ddf0052c4ecc34485060865cde01e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StagePrepTrigger
-  isForwardDirection: 0
-  doorToLock: {fileID: 1498869607}
 --- !u!4 &352965012 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6609289111778208059, guid: 2e533326e3a21d6438c3b6ac6cb7a3b8, type: 3}
@@ -4167,6 +4220,7 @@ Transform:
   - {fileID: 1921786846}
   - {fileID: 1780168334}
   - {fileID: 343997193}
+  - {fileID: 247087395}
   - {fileID: 2359362}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4963,7 +5017,6 @@ GameObject:
   - component: {fileID: 1021819564}
   - component: {fileID: 1021819566}
   - component: {fileID: 1021819567}
-  - component: {fileID: 1021819568}
   m_Layer: 0
   m_Name: Trigger_Teleport_Forward
   m_TagString: Untagged
@@ -4980,8 +5033,8 @@ Transform:
   m_GameObject: {fileID: 1021819563}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -12.000259, y: 1.5, z: -1.5}
-  m_LocalScale: {x: 3, y: 3, z: 0.40000004}
+  m_LocalPosition: {x: -12, y: 1.5, z: -1.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1969915430}
@@ -5005,7 +5058,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 0.2}
+  m_Size: {x: 4, y: 3, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1021819567
 MonoBehaviour:
@@ -5020,20 +5073,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransportTrigger
   targetDestination: {fileID: 1921786846}
---- !u!114 &1021819568
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1021819563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88ddf0052c4ecc34485060865cde01e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StagePrepTrigger
-  isForwardDirection: 1
-  doorToLock: {fileID: 1239343206}
 --- !u!1 &1032620470
 GameObject:
   m_ObjectHideFlags: 0
@@ -7984,8 +8023,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.5478828, y: 2.3553646, z: 1.8825586}
-  m_Center: {x: -1.2, y: 1.0776821, z: 0.17450853}
+  m_Size: {x: 2.5478828, y: 2.3553646, z: 2.382443}
+  m_Center: {x: -1.2000002, y: 1.0776821, z: 0.42445096}
 --- !u!1001 &1524047744
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9038,6 +9077,74 @@ Transform:
   - {fileID: 1975843170}
   m_Father: {fileID: 2359362}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!1 &1709812543
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1709812544}
+  - component: {fileID: 1709812547}
+  - component: {fileID: 1709812545}
+  m_Layer: 0
+  m_Name: Stage_Prep_Forward
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1709812544
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709812543}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -10, y: 1.5, z: -1.5}
+  m_LocalScale: {x: 3, y: 3, z: 0.40000004}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1969915430}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!114 &1709812545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709812543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ddf0052c4ecc34485060865cde01e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StagePrepTrigger
+  isForwardDirection: 1
+  doorToLock: {fileID: 1239343206}
+--- !u!65 &1709812547
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709812543}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 0.2}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1713722258
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9900,13 +10007,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1921786845}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -6, y: 1.5, z: -1.5}
-  m_LocalScale: {x: 3, y: 3, z: 0.40000004}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 824607828}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!65 &1921786847
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9926,7 +10033,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 0.2}
+  m_Size: {x: 4, y: 3, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1946549882
 PrefabInstance:
@@ -10160,6 +10267,7 @@ Transform:
   - {fileID: 1797701464}
   - {fileID: 940255665}
   - {fileID: 1021819564}
+  - {fileID: 1709812544}
   - {fileID: 437918174}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
@@ -11722,6 +11830,6 @@ SceneRoots:
   - {fileID: 362862767}
   - {fileID: 209079227}
   - {fileID: 824607828}
+  - {fileID: 1032620471}
   - {fileID: 1969915430}
   - {fileID: 1630261555}
-  - {fileID: 1032620471}

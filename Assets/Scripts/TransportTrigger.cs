@@ -13,7 +13,7 @@ public class TransportTrigger : MonoBehaviour
             if (targetDestination == null)
             {
                 Debug.LogError($"[TransportTrigger] KRİTİK HATA: {gameObject.name} objesinin gideceği hedef (Target Destination) BOŞ! Lütfen Inspector'ı kontrol et.");
-                return; 
+                return;
             }
 
             CharacterController cc = other.GetComponent<CharacterController>();
@@ -31,6 +31,7 @@ public class TransportTrigger : MonoBehaviour
                 Vector3 relativePosition = transform.InverseTransformPoint(other.transform.position);
                 Quaternion relativeRotation = targetDestination.rotation * Quaternion.Inverse(transform.rotation);
 
+                Debug.Log("Girdi" + cc.gameObject.name);
                 cc.enabled = false;
                 other.transform.position = targetDestination.TransformPoint(relativePosition);
                 other.transform.rotation = relativeRotation * other.transform.rotation;
