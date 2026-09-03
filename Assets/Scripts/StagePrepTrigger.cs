@@ -2,10 +2,7 @@ using UnityEngine;
 
 public class StagePrepTrigger : MonoBehaviour
 {
-    [Tooltip("Bu trigger ileri yolda mı? (C için true, B için false)")]
     public bool isForwardDirection;
-    
-    [Tooltip("Oyuncu geçtikten sonra kilitlenecek arkadaki kapı")]
     public GameObject doorToLock; 
     
     private bool hasTriggeredThisLoop = false;
@@ -18,18 +15,33 @@ public class StagePrepTrigger : MonoBehaviour
         if (hasTriggeredThisLoop || !other.CompareTag("Player")) return;
 
         CharacterController cc = other.GetComponent<CharacterController>();
-        // Sadece doğru yöne yürüyorsa çalış
-        if (cc != null && Vector3.Dot(cc.velocity.normalized, transform.forward) > 0.1f)
+        if (cc != null)
         {
-            hasTriggeredThisLoop = true;
-            
-            // 1. Oyuncunun arkasındaki kapıyı kapat (Görüş alanını kes)
-            if (doorToLock != null) doorToLock.GetComponent<InteractableDoor>().ForceCloseAndLock();
+            // Yön kilidini test et (Çifte tetiklenmeyi engelleyen kısım)
+            if (Vector3.Dot(cc.velocity.normalized, transform.forward) > 0.1f)
+            {
+                hasTriggeredThisLoop = true;
+                Debug.Log($"<color=orange>[StagePrepTrigger]</color> {gameObject.name} tetiklendi! Yön: {(isForwardDirection ? "İleri" : "Geri")}");
 
-            // 2. Ana beyne sinyal yolla: "Oyuncu kör noktada, sahneyi değiştir!"
-            GameEvents.OnStagePrepEntered?.Invoke(isForwardDirection);
+                if (doorToLock != null) 
+                {
+                    doorToLock.GetComponent<InteractableDoor>().ForceCloseAndLock();
+                    Debug.Log($"<color=orange>[StagePrepTrigger]</color> Oyuncunun arkasındaki kapı kilitlendi.");
+                }
+
+                Debug.Log("<color=orange>[StagePrepTrigger]</color> Sahneyi değiştirmesi için Ana Beyne (LoopStateController) emir veriliyor.");
+                GameEvents.OnStagePrepEntered?.Invoke(isForwardDirection);
+            }
+            else
+            {
+                Debug.Log($"<color=gray>[StagePrepTrigger]</color> Oyuncu {gameObject.name} (Sarı Çizgi) içinden TERS yönde geçti. Pas geçiliyor (İkinci kez zar atılması engellendi).");
+            }
         }
     }
 
-    private void ResetTrigger() => hasTriggeredThisLoop = false;
+    private void ResetTrigger() 
+    {
+        hasTriggeredThisLoop = false;
+        Debug.Log($"<color=cyan>[StagePrepTrigger]</color> Yeni döngü başladı, {gameObject.name} tetiklenmeye hazır.");
+    }
 }

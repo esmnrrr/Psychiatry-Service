@@ -2,20 +2,32 @@ using UnityEngine;
 
 public class TransportTrigger : MonoBehaviour
 {
-    [Tooltip("Işınlanılacak hedef nokta (Start Point veya Backward Point)")]
+    [Tooltip("Işınlanılacak hedef nokta (Start Point)")]
     public Transform targetDestination;
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
+            // Hata önleyici kalkan
+            if (targetDestination == null)
+            {
+                Debug.LogError($"[TransportTrigger] KRİTİK HATA: {gameObject.name} objesinin gideceği hedef (Target Destination) BOŞ! Lütfen Inspector'ı kontrol et.");
+                return; 
+            }
+
             CharacterController cc = other.GetComponent<CharacterController>();
             if (cc != null)
             {
-                // Vektör Kilidi: Geri geri yürüyerek zarın içinden çıkmaya çalışırsa ışınlama!
-                if (Vector3.Dot(cc.velocity.normalized, transform.forward) <= 0.1f) return;
+                // Yön Kilidi Kontrolü
+                if (Vector3.Dot(cc.velocity.normalized, transform.forward) <= 0.1f)
+                {
+                    Debug.Log($"<color=yellow>[TransportTrigger]</color> Oyuncu {gameObject.name} zarına ters yönden girdi. Tetiklenme iptal edildi.");
+                    return;
+                }
 
-                // Kusursuz Bağıl Işınlanma (Sıfır Titreme)
+                Debug.Log($"<color=magenta>[TransportTrigger]</color> Doğru yönden girildi! Oyuncu {targetDestination.name} noktasına ışınlanıyor...");
+
                 Vector3 relativePosition = transform.InverseTransformPoint(other.transform.position);
                 Quaternion relativeRotation = targetDestination.rotation * Quaternion.Inverse(transform.rotation);
 
@@ -25,7 +37,7 @@ public class TransportTrigger : MonoBehaviour
                 Physics.SyncTransforms();
                 cc.enabled = true;
 
-                // Işınlanma bittiğinde telsizden haber ver (kilitleri açsın)
+                Debug.Log("<color=green>[TransportTrigger]</color> Işınlanma Bitti! Kapı kilitlerini açması için sinyal gönderiliyor.");
                 GameEvents.OnPlayerTeleported?.Invoke();
             }
         }

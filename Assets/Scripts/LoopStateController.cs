@@ -5,13 +5,10 @@ public class LoopStateController : MonoBehaviour
 {
     [Header("Oyuncu ve Tek Merkez (Start Point)")]
     public Transform player;
-    [Tooltip("B koridorundaki Yeşil Çizgi")]
     public Transform startPointAnchor; 
 
-    [Header("Teleport Triggerları")]
-    [Tooltip("D koridorundaki mor zar")]
+    [Header("Mor Zar Referansları (Işınlayıcılar)")]
     public TransportTrigger forwardTransportTrigger; 
-    [Tooltip("A koridorundaki mor zar")]
     public TransportTrigger backwardTransportTrigger;
 
     [Header("Karar Durumu")]
@@ -33,7 +30,6 @@ public class LoopStateController : MonoBehaviour
 
     private void OnEnable()
     {
-        // Gözlemci (Observer) - Turuncu ve Mor çizgileri dinler
         GameEvents.OnStagePrepEntered += HandleStagePrep;
         GameEvents.OnPlayerTeleported += ResetDecisionLock;
     }
@@ -46,6 +42,9 @@ public class LoopStateController : MonoBehaviour
 
     private void Start()
     {
+        if (startPointAnchor == null) Debug.LogError("[LoopStateController] DİKKAT: Start Point Anchor boş! Işınlanma sistemi çökecek. Lütfen Inspector'dan atama yapın.");
+        if (forwardTransportTrigger == null || backwardTransportTrigger == null) Debug.LogError("[LoopStateController] DİKKAT: Mor zar referansları eksik!");
+        
         InitializeLoop();
     }
 
@@ -55,6 +54,7 @@ public class LoopStateController : MonoBehaviour
         {
             hasAnomaly = false;
             anomalyManager.ClearAllAnomalies();
+            Debug.Log("[LoopStateController] Öğretici tur başladı. Anomali yok.");
         }
         else
         {
@@ -66,59 +66,55 @@ public class LoopStateController : MonoBehaviour
         UpdateSigns();
     }
 
-    // Turuncu Çizgiye (Stage Prep) basıldığında tetiklenir
     private void HandleStagePrep(bool isForward)
     {
         if (decisionMadeThisLoop) return;
         decisionMadeThisLoop = true;
+        Debug.Log("[LoopStateController] Sarı Çizgiden sinyal alındı. Karar işleniyor...");
 
-        // 1. Skoru GameManager'a Bildir
         if (isForward)
         {
             if (hasAnomaly) GameManager.Instance.RegisterWrongDecision();
             else GameManager.Instance.RegisterCorrectDecision();
         }
-        else // Geri (A'ya doğru) kaçtıysa
+        else 
         {
             if (hasAnomaly) GameManager.Instance.RegisterCorrectDecision();
             else GameManager.Instance.RegisterWrongDecision();
         }
 
-        // 2. 6 Doğru Karar Kontrolü (Level Sonu)
         if (GameManager.Instance.correctDecisionCount == 6)
         {
+            Debug.Log("<color=green>[LoopStateController] 6 DOĞRU KARAR! Işınlayıcıların hedefi Etkileşim Odasına çevriliyor.</color>");
             int currentLevelIndex = (int)GameManager.Instance.currentLevel;
             if (currentLevelIndex < interactionRooms.Length)
             {
                 interactionRooms[currentLevelIndex].SetActive(true);
-                
-                // Oyuncu A'dan da gitse, D'den de gitse onu Etkileşim Odasına yönlendir
-                forwardTransportTrigger.targetDestination = roomSpawnPoints[currentLevelIndex];
-                backwardTransportTrigger.targetDestination = roomSpawnPoints[currentLevelIndex];
-                
+                if(forwardTransportTrigger != null) forwardTransportTrigger.targetDestination = roomSpawnPoints[currentLevelIndex];
+                if(backwardTransportTrigger != null) backwardTransportTrigger.targetDestination = roomSpawnPoints[currentLevelIndex];
                 player.GetComponent<PlayerController>().ToggleInteractionUI(true);
             }
             anomalyManager.ClearAllAnomalies();
             hasAnomaly = false;
-            return; // Etkileşim odasına gidileceği için anomali yükleme işlemlerini atla
+            return; 
         }
 
-        // 6 olmamışsa iki zarın da hedefinin Yeşil Çizgi (Start Point) olduğundan emin ol
-        forwardTransportTrigger.targetDestination = startPointAnchor;
-        backwardTransportTrigger.targetDestination = startPointAnchor;
+        // Zarların hedefini ana merkeze bağla (Eğer Inspector'da atandıysa)
+        if (startPointAnchor != null)
+        {
+            if(forwardTransportTrigger != null) forwardTransportTrigger.targetDestination = startPointAnchor;
+            if(backwardTransportTrigger != null) backwardTransportTrigger.targetDestination = startPointAnchor;
+        }
 
-        // 3. Sahneyi Hazırla (Anomalileri Değiştir)
         anomalyManager.ClearAllAnomalies();
         hasAnomaly = anomalyManager.RollForAnomaly();
         if (hasAnomaly) anomalyManager.SelectRandomAnomaly();
 
-        // 4. Silüeti Ensene Işınla
         if (silhouetteManager != null && silhouetteManager.gameObject.activeInHierarchy)
         {
             silhouetteManager.RepositionBehindPlayer(silhouetteAnchorPoint);
         }
 
-        // 5. Tabelaları Güncelle
         UpdateSigns();
     }
 
@@ -127,27 +123,24 @@ public class LoopStateController : MonoBehaviour
         decisionMadeThisLoop = false;
     }
 
-    // Yeni levele geçildiğinde sistemi ana Start Point'e sıfırlar
     public void TeleportToCorridorStart()
     {
-        int previousLevelIndex = (int)GameManager.Instance.currentLevel - 1;
-        if (previousLevelIndex >= 0 && previousLevelIndex < interactionRooms.Length)
-        {
-            interactionRooms[previousLevelIndex].SetActive(false);
-        }
+        int prevIdx = (int)GameManager.Instance.currentLevel - 1;
+        if (prevIdx >= 0 && prevIdx < interactionRooms.Length) interactionRooms[prevIdx].SetActive(false);
 
         hasAnomaly = false;
         anomalyManager.ClearAllAnomalies();
         player.GetComponent<PlayerController>().ToggleInteractionUI(false);
         decisionMadeThisLoop = false;
         
-        // Zarları tekrar Yeşil Çizgiye bağla
-        forwardTransportTrigger.targetDestination = startPointAnchor;
-        backwardTransportTrigger.targetDestination = startPointAnchor;
+        if (startPointAnchor != null)
+        {
+            if(forwardTransportTrigger != null) forwardTransportTrigger.targetDestination = startPointAnchor;
+            if(backwardTransportTrigger != null) backwardTransportTrigger.targetDestination = startPointAnchor;
+        }
         
         UpdateSigns();
 
-        // Oyuncuyu zorla Yeşil Çizgiye oturt
         CharacterController cc = player.GetComponent<CharacterController>();
         cc.enabled = false;
         player.position = startPointAnchor.position;
