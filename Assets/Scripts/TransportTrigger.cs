@@ -31,7 +31,6 @@ public class TransportTrigger : MonoBehaviour
                 Vector3 relativePosition = transform.InverseTransformPoint(other.transform.position);
                 Quaternion relativeRotation = targetDestination.rotation * Quaternion.Inverse(transform.rotation);
 
-                Debug.Log("Girdi" + cc.gameObject.name);
                 cc.enabled = false;
                 other.transform.position = targetDestination.TransformPoint(relativePosition);
                 other.transform.rotation = relativeRotation * other.transform.rotation;
