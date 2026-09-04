@@ -21,7 +21,9 @@ public class PlayerController : MonoBehaviour
     private float xRotation = 0f;
     private CharacterController controller;
     private Vector3 velocity;
-        public bool canMove = true;
+    
+    public bool canMove = true;
+    private bool canInteract = false; // UI'a bağımlı olmak yerine State kullanıyoruz
 
     void Start()
     {
@@ -31,20 +33,16 @@ public class PlayerController : MonoBehaviour
 
     public void ToggleInteractionUI(bool isActive)
     {
+        canInteract = isActive;
         crosshairUI.SetActive(isActive);
-        interactionTextUI.gameObject.SetActive(false); 
+        if (!isActive) interactionTextUI.gameObject.SetActive(false); 
     }
 
     void Update()
     {
-        // 1. FARE HAREKETİ: Her zaman serbest
         MouseLook();
+        ApplyGravity(); // Yerçekimi her zaman çalışmalı
 
-        // 2. YERÇEKİMİ VE ZEMİN KONTROLÜ: 
-        // canMove'dan bağımsız olarak HER ZAMAN çalışmalı ki yere gömülmeyesin!
-        ApplyGravity();
-
-        // 3. YÜRÜME VE ETKİLEŞİM: Sadece kilit açıkken çalışır
         if (canMove)
         {
             Move();
@@ -54,27 +52,23 @@ public class PlayerController : MonoBehaviour
 
     private void ApplyGravity()
     {
-        // Yere değiyorsak biriken yerçekimini sıfırla
         if (controller.isGrounded && velocity.y < 0)
         {
             velocity.y = -2f;
         }
 
-        // Yerçekimini uygula
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
     }
 
     private void Move()
     {
-        // WASD Girdilerini Al
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
 
         bool isRunning = Input.GetKey(KeyCode.LeftShift);
         float currentSpeed = isRunning ? runSpeed : walkSpeed;
 
-        // Karakterin baktığı yöne doğru yatay hareket
         Vector3 move = transform.right * x + transform.forward * z;
         controller.Move(move * currentSpeed * Time.deltaTime);
     }
@@ -91,29 +85,9 @@ public class PlayerController : MonoBehaviour
         transform.Rotate(Vector3.up * mouseX);
     }
 
-    // private void Move()
-    // {
-    //     if (controller.isGrounded && velocity.y < 0)
-    //     {
-    //         velocity.y = -2f;
-    //     }
-
-    //     float x = Input.GetAxis("Horizontal");
-    //     float z = Input.GetAxis("Vertical");
-
-    //     bool isRunning = Input.GetKey(KeyCode.LeftShift);
-    //     float currentSpeed = isRunning ? runSpeed : walkSpeed;
-
-    //     Vector3 move = transform.right * x + transform.forward * z;
-    //     controller.Move(move * currentSpeed * Time.deltaTime);
-
-    //     velocity.y += gravity * Time.deltaTime;
-    //     controller.Move(velocity * Time.deltaTime);
-    // }
-
     private void HandleInteraction()
     {
-        if (!crosshairUI.activeSelf) return;
+        if (!canInteract) return; // Sadece izin verildiğinde Raycast at (Performans artışı)
 
         RaycastHit hit;
         if (Physics.SphereCast(playerCamera.position, 0.3f, playerCamera.forward, out hit, interactionDistance))

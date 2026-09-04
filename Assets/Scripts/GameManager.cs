@@ -104,6 +104,6 @@ public class GameManager : MonoBehaviour
         SaveManager.Instance.SaveGame((int)currentLevel); // Her bölüm sonundaki etkileşim odasında Auto-Save alıyoruz! 
 
         // Oyuncuyu yeni evrenin başlangıcına ışınla
-        FindAnyObjectByType<CorridorManager>().TeleportToCorridorStart();
+        FindAnyObjectByType<LoopStateController>().TeleportToCorridorStart();
     }
 }
