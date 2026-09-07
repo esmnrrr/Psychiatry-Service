@@ -5,6 +5,7 @@ public class InteractableDoor : MonoBehaviour
     [Header("Kapı Ayarları")]
     [SerializeField] private Animator doorAnimator;
     [SerializeField] private string animBoolName = "IsOpen";
+    [SerializeField] private string animDirName = "OpenForward";
     
     [Header("Arayüz")]
     [SerializeField] private GameObject crosshairPrompt; // "E'ye bas" UI'ı
@@ -12,6 +13,13 @@ public class InteractableDoor : MonoBehaviour
     private bool isOpen = false;
     private bool isLocked = false; // Sarı çizgiye basınca kapının kilitlenmesini sağlar
     private bool playerInRange = false;
+    private Transform playerTransform;
+
+    private void Awake()
+    {
+        // Oyuncuyu sahne başlarken bulup hafızaya alıyoruz
+        playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
+    }
 
     private void OnEnable()
     {
@@ -55,6 +63,18 @@ public class InteractableDoor : MonoBehaviour
 
     private void OpenDoor()
     {
+        // Oyuncu kapının önünde mi arkasında mı matematiği
+        Vector3 dirToPlayer = (playerTransform.position - transform.position).normalized;
+        float dotProduct = Vector3.Dot(transform.forward, dirToPlayer);
+
+        // dotProduct pozitifse oyuncu kapının önündedir (Z ekseninin baktığı yönde)
+        // Oyuncu öndeyse kapı geriye doğru (-Z) açılsın, arkadaysa ileriye (+Z) açılsın.
+        bool pushForward = dotProduct < 0; 
+
+        // Önce kapının hangi yöne açılacağını Animator'a bildir
+        doorAnimator.SetBool(animDirName, pushForward);
+
+        // Sonra kapıyı aç
         isOpen = true;
         doorAnimator.SetBool(animBoolName, true);
         crosshairPrompt.SetActive(false);

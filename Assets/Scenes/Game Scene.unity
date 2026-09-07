@@ -1146,6 +1146,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7704708885157352943, guid: 0374e5252a9aeae4b950e5f80b6fc3c9, type: 3}
   m_PrefabInstance: {fileID: 177175897}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &188285676
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 188285677}
+  - component: {fileID: 188285678}
+  m_Layer: 0
+  m_Name: Anomali_YanginAlarmi
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &188285677
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 188285676}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 362862767}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &188285678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 188285676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96e62d85ed9891549a7558edb5d38ff5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EventAnomaly
+  trapTrigger: {fileID: 0}
+  anomalySound: {fileID: 7311870215941858996}
 --- !u!1001 &198843626
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1207,6 +1253,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 2619471394843248642, guid: cf51df34c35e6df4c9f4c655069330e2, type: 3}
   m_PrefabInstance: {fileID: 198843626}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &208165120 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7139080733205056481, guid: f36a2fbb654cd7940800406f12748708, type: 3}
+  m_PrefabInstance: {fileID: 2142994581117526345}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &209079226
 GameObject:
@@ -1511,6 +1562,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7606157993991988305, guid: effd29d689650914486b0fa27a66e657, type: 3}
   m_PrefabInstance: {fileID: 275709628}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &280076175
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 280076176}
+  - component: {fileID: 280076177}
+  m_Layer: 0
+  m_Name: Anomali_HavalandirmaSesi
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &280076176
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 280076175}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 362862767}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &280076177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 280076175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96e62d85ed9891549a7558edb5d38ff5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EventAnomaly
+  trapTrigger: {fileID: 0}
+  anomalySound: {fileID: 2142994581117526350}
 --- !u!1001 &280911031
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1685,6 +1782,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableDoor
   doorAnimator: {fileID: 293728730}
   animBoolName: IsOpen
+  animDirName: OpenForward
   crosshairPrompt: {fileID: 935532071}
 --- !u!95 &293728730
 Animator:
@@ -1858,10 +1956,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e365aede49ebaf440aba6f5a87601e95, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 950757162}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e365aede49ebaf440aba6f5a87601e95, type: 3}
 --- !u!1001 &339431350
 PrefabInstance:
@@ -2099,6 +2194,11 @@ Transform:
   - {fileID: 606065168}
   - {fileID: 1358312017}
   - {fileID: 2077649764}
+  - {fileID: 427550768}
+  - {fileID: 1607549379}
+  - {fileID: 280076176}
+  - {fileID: 188285677}
+  - {fileID: 1215662234}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &374324888 stripped
@@ -2353,6 +2453,51 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2978173047258539135, guid: 9a29baa2b93229c499636c69641398b1, type: 3}
   m_PrefabInstance: {fileID: 415803620}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &427550767
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 427550768}
+  - component: {fileID: 427550769}
+  m_Layer: 0
+  m_Name: Anomali_KanliIz
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &427550768
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 427550767}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 362862767}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &427550769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 427550767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33bf6ea602a668d44876a6cab2d596d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AppearanceAnomaly
+  targetObject: {fileID: 0}
 --- !u!1 &437918173
 GameObject:
   m_ObjectHideFlags: 0
@@ -5040,18 +5185,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e365aede49ebaf440aba6f5a87601e95, type: 3}
   m_PrefabInstance: {fileID: 339115139}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &950757162
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 569596263}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2215eaf1979aecc4dac9b12ad30c433f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnomalyObject
 --- !u!1001 &969864090
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6192,6 +6325,51 @@ Transform:
   - {fileID: 451674241}
   m_Father: {fileID: 824607828}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!1 &1215662233
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1215662234}
+  - component: {fileID: 1215662235}
+  m_Layer: 0
+  m_Name: Anomali_MirildananSiluet
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1215662234
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1215662233}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 362862767}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1215662235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1215662233}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33bf6ea602a668d44876a6cab2d596d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AppearanceAnomaly
+  targetObject: {fileID: 5515811350676822679}
 --- !u!1 &1221494286
 GameObject:
   m_ObjectHideFlags: 0
@@ -6482,6 +6660,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableDoor
   doorAnimator: {fileID: 1239343209}
   animBoolName: IsOpen
+  animDirName: OpenForward
   crosshairPrompt: {fileID: 935532071}
 --- !u!65 &1239343211
 BoxCollider:
@@ -7879,28 +8058,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 89f41412bf3171d4f84232a25612aa4d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1441743811}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 89f41412bf3171d4f84232a25612aa4d, type: 3}
 --- !u!4 &1441743808 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 89f41412bf3171d4f84232a25612aa4d, type: 3}
   m_PrefabInstance: {fileID: 1441743807}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1441743811
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1357738084}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2215eaf1979aecc4dac9b12ad30c433f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnomalyObject
 --- !u!1 &1447610825
 GameObject:
   m_ObjectHideFlags: 0
@@ -7951,6 +8115,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableDoor
   doorAnimator: {fileID: 1447610828}
   animBoolName: IsOpen
+  animDirName: OpenForward
   crosshairPrompt: {fileID: 935532071}
 --- !u!95 &1447610828
 Animator:
@@ -8365,6 +8530,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableDoor
   doorAnimator: {fileID: 1498869610}
   animBoolName: IsOpen
+  animDirName: OpenForward
   crosshairPrompt: {fileID: 935532071}
 --- !u!95 &1498869610
 Animator:
@@ -9037,6 +9203,51 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2619471394843248642, guid: cf51df34c35e6df4c9f4c655069330e2, type: 3}
   m_PrefabInstance: {fileID: 1590420846}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1607549378
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1607549379}
+  - component: {fileID: 1607549380}
+  m_Layer: 0
+  m_Name: "Anomali_C\xF6pteObje"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1607549379
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607549378}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 362862767}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1607549380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607549378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33bf6ea602a668d44876a6cab2d596d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AppearanceAnomaly
+  targetObject: {fileID: 0}
 --- !u!1001 &1612758514
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10876,28 +11087,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6cd2ceb1e937b9848ab39e95a1541972, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1977621873}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6cd2ceb1e937b9848ab39e95a1541972, type: 3}
 --- !u!4 &1977621870 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6cd2ceb1e937b9848ab39e95a1541972, type: 3}
   m_PrefabInstance: {fileID: 1977621869}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1977621873
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 816928064}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2215eaf1979aecc4dac9b12ad30c433f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnomalyObject
 --- !u!1001 &1987213742
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11742,13 +11938,113 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7139080733205056481, guid: f36a2fbb654cd7940800406f12748708, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2142994581117526350}
   m_SourcePrefab: {fileID: 100100000, guid: f36a2fbb654cd7940800406f12748708, type: 3}
 --- !u!4 &2142994581117526346 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7518984662890680667, guid: f36a2fbb654cd7940800406f12748708, type: 3}
   m_PrefabInstance: {fileID: 2142994581117526345}
   m_PrefabAsset: {fileID: 0}
+--- !u!82 &2142994581117526350
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 208165120}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &3712537311641053313
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11880,6 +12176,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3666559277313405057, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 1cd6ce6af14472349aed5f26de54cb49, type: 3}
     - target: {fileID: 5147795200948186632, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
       propertyPath: m_Name
       value: Canan
@@ -11932,11 +12232,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7881877384755354769, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
+--- !u!1 &5515811350676822679 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7881877384755354769, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
+  m_PrefabInstance: {fileID: 5515811350676822678}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6761678237468490487
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12121,6 +12430,11 @@ PrefabInstance:
 --- !u!4 &7311870215941858992 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1831402492561802907, guid: 3caf45804f8ecd443844a0574ac70ef7, type: 3}
+  m_PrefabInstance: {fileID: 7311870215941858991}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &7311870215941858996 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 2602220701645269574, guid: 3caf45804f8ecd443844a0574ac70ef7, type: 3}
   m_PrefabInstance: {fileID: 7311870215941858991}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7455768360347917787
