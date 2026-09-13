@@ -3,7 +3,12 @@ guid: f459bab98027de6458295edff5facb81
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Ana_Koridor
+    second: {fileID: 2100000, guid: 2e0f6e1b244b3b04aa199906cfa12bf9, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
