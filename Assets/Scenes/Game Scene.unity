@@ -865,7 +865,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoopStateController
   player: {fileID: 1345484116}
-  startPointAnchor: {fileID: 0}
+  startPointAnchor: {fileID: 2096705819}
   forwardTransportTrigger: {fileID: 1021819567}
   backwardTransportTrigger: {fileID: 394038481}
   hasAnomaly: 0
