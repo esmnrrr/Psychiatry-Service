@@ -7,4 +7,7 @@ public static class GameEvents
     
     // Mor zardan ışınlanma bittiğinde kilitleri açmak için ateşlenir.
     public static Action OnPlayerTeleported;
+
+    // Telsizden 'Evre Güncellendi' anonsu geldiğinde ateşlenir. (int = güncellenen evre sayısı)
+    public static System.Action<int> OnStageUpdated;
 }

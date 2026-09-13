@@ -15,10 +15,6 @@ public class LoopStateController : MonoBehaviour
     public bool hasAnomaly = false;
     private bool decisionMadeThisLoop = false;
 
-    [Header("Quad Tabelalar")]
-    public MeshRenderer[] signRenderers;
-    public Texture2D[] signTextures;
-
     [Header("Etkileşim Odaları")]
     public GameObject[] interactionRooms;
     public Transform[] roomSpawnPoints;
@@ -63,7 +59,6 @@ public class LoopStateController : MonoBehaviour
             if (hasAnomaly) anomalyManager.SelectRandomAnomaly();
         }
         decisionMadeThisLoop = false;
-        UpdateSigns();
     }
 
     private void HandleStagePrep(bool isForward)
@@ -115,7 +110,8 @@ public class LoopStateController : MonoBehaviour
             silhouetteManager.RepositionBehindPlayer(silhouetteAnchorPoint);
         }
 
-        UpdateSigns();
+        // currentStage değişkeni senin LoopStateController'ında evreyi tutan sayacın adıdır.
+        GameEvents.OnStageUpdated?.Invoke(GameManager.Instance.correctDecisionCount);
     }
 
     private void ResetDecisionLock()
@@ -139,7 +135,7 @@ public class LoopStateController : MonoBehaviour
             if(backwardTransportTrigger != null) backwardTransportTrigger.targetDestination = startPointAnchor;
         }
         
-        UpdateSigns();
+        GameEvents.OnStageUpdated?.Invoke(GameManager.Instance.correctDecisionCount);
 
         CharacterController cc = player.GetComponent<CharacterController>();
         cc.enabled = false;
@@ -147,18 +143,5 @@ public class LoopStateController : MonoBehaviour
         player.rotation = startPointAnchor.rotation;
         Physics.SyncTransforms();
         cc.enabled = true;
-    }
-
-    private void UpdateSigns()
-    {
-        if (signRenderers == null || signTextures == null) return;
-        int score = GameManager.Instance.correctDecisionCount;
-        if (score >= 0 && score < signTextures.Length)
-        {
-            foreach (var renderer in signRenderers)
-            {
-                if (renderer != null) renderer.material.mainTexture = signTextures[score];
-            }
-        }
     }
 }
