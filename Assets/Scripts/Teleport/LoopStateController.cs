@@ -59,6 +59,7 @@ public class LoopStateController : MonoBehaviour
             if (hasAnomaly) anomalyManager.SelectRandomAnomaly();
         }
         decisionMadeThisLoop = false;
+        GameEvents.OnStageUpdated?.Invoke(GameManager.Instance.correctDecisionCount);
     }
 
     private void HandleStagePrep(bool isForward)
@@ -77,6 +78,9 @@ public class LoopStateController : MonoBehaviour
             if (hasAnomaly) GameManager.Instance.RegisterCorrectDecision();
             else GameManager.Instance.RegisterWrongDecision();
         }
+
+        // currentStage değişkeni senin LoopStateController'ında evreyi tutan sayacın adıdır.
+        GameEvents.OnStageUpdated?.Invoke(GameManager.Instance.correctDecisionCount);
 
         if (GameManager.Instance.correctDecisionCount == 6)
         {
@@ -109,9 +113,6 @@ public class LoopStateController : MonoBehaviour
         {
             silhouetteManager.RepositionBehindPlayer(silhouetteAnchorPoint);
         }
-
-        // currentStage değişkeni senin LoopStateController'ında evreyi tutan sayacın adıdır.
-        GameEvents.OnStageUpdated?.Invoke(GameManager.Instance.correctDecisionCount);
     }
 
     private void ResetDecisionLock()

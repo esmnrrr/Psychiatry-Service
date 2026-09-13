@@ -1,6 +1,6 @@
 ﻿<Solution>
-  <Project Path="MeshBakerEditor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="MeshBakerEditor.csproj" />
   <Project Path="MeshBakerCore.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
 </Solution>

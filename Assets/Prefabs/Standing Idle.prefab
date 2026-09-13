@@ -5134,6 +5134,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9669efff6497bce4786720112a0b807d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5438053820125733810}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9669efff6497bce4786720112a0b807d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2704862014865198573}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9669efff6497bce4786720112a0b807d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7167469172547849871}
   m_SourcePrefab: {fileID: 100100000, guid: 9669efff6497bce4786720112a0b807d, type: 3}
 --- !u!1 &5147795200948186632 stripped
 GameObject:
@@ -5178,7 +5184,6 @@ MonoBehaviour:
   player: {fileID: 0}
   baseDistance: 15
   approachStep: 5
-  jumpScareImage: {fileID: 0}
 --- !u!95 &5438053820125733810
 Animator:
   serializedVersion: 7
@@ -5201,6 +5206,38 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2704862014865198573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5147795200948186632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d3d0a25b49c469498a4725b44fb3c0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SilhouetteJumpscare
+  jumpScareImage: {fileID: 0}
+  jumpscareAudio: {fileID: 3666559277313405057}
+  normalModel: {fileID: 5147795200948186632}
+  scaryFaceModel: {fileID: 0}
+--- !u!114 &7167469172547849871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5147795200948186632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 469f6f0df4667c540bd92b761bf5bad6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SilhouetteAI
+  player: {fileID: 0}
+  rotationSpeed: 3
+  dangerDistance: 3.5
+  timeToScare: 2
 --- !u!4 &5493112652614497458 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9669efff6497bce4786720112a0b807d, type: 3}
