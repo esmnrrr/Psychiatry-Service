@@ -1,130 +1,120 @@
 using UnityEngine;
 using System.Collections;
 
+[RequireComponent(typeof(SilhouetteJumpscare))]
 public class SilhouetteManager : MonoBehaviour
 {
-    [Header("Ayarlar")]
+    [Header("Konumlandırma")]
     public Transform player;
     public float baseDistance = 15f; 
     public float approachStep = 4f;  
 
-    [Header("Jump Scare Ekranı")]
-    public GameObject jumpScareImage; 
+    private int wrongCount = 0;
+    private int currentFatalMistake; 
+    
+    private SilhouetteJumpscare jumpscareTrigger;
+    private bool isAmbushPending = false; 
 
-    private int wrongCount = 0; 
-    private int currentFatalMistake = 3; 
+    private void Awake()
+    {
+        jumpscareTrigger = GetComponent<SilhouetteJumpscare>();
+    }
 
     private void Start()
     {
-        // Gözlemci (Observer) Pattern
         if (GameManager.Instance != null)
-        {
             GameManager.Instance.OnWrongDecision += HandleWrongDecision;
-        }
 
+        GameEvents.OnPlayerTeleported += HandlePlayerTeleported;
+
+        ResetMistakes();
         PlayAllParticles();
+    }
+
+    private void PlayAllParticles()
+    {
+        ParticleSystem[] particles = GetComponentsInChildren<ParticleSystem>();
+        foreach(ParticleSystem p in particles) p.Play(true);
     }
 
     private void OnDestroy()
     {
         if (GameManager.Instance != null)
-        {
             GameManager.Instance.OnWrongDecision -= HandleWrongDecision;
+        
+        GameEvents.OnPlayerTeleported -= HandlePlayerTeleported;
+    }
+
+    private void HandleWrongDecision()
+    {
+        wrongCount++;
+        Debug.Log($"[Silüet] Hata: {wrongCount}/{currentFatalMistake}");
+
+        if (wrongCount >= currentFatalMistake)
+        {
+            isAmbushPending = true;
         }
     }
 
-    // LoopStateController her Stage Prep (Sarı Çizgi) aşamasında bunu çağırır
+    // LoopStateController bunu her sarı çizgide çağırır
     public void RepositionBehindPlayer(Transform startPoint)
     {
-        float currentDistance = Mathf.Max(baseDistance - (wrongCount * approachStep), 2f);
+        // DİKKAT: "if (isAmbushPending) return;" satırını tamamen SİLDİK!
+        // Pusu atacak olsa bile silueti koridordaki yerine (startPoint'e göre) koysun.
 
+        float currentDistance = Mathf.Max(baseDistance - (wrongCount * approachStep), 2f);
+        
+        // OYUNCUNUN DEĞİL, KORİDORUN YÖNÜ: Bu sayede nereye bakarsan bak siluet her zaman koridorun ortasında doğar.
         Vector3 flatForward = startPoint.forward;
         flatForward.y = 0; 
         flatForward.Normalize();
         
         Vector3 spawnPos = startPoint.position + (flatForward * currentDistance);
         spawnPos.y = startPoint.position.y; 
-
         transform.position = spawnPos;
 
-        Vector3 lookPos = player.position;
+        // Siluet, oyuncu daha ışınlanmadan Start Point'e doğru dönüp pusuda beklemeye başlar
+        Vector3 lookPos = startPoint.position;
         lookPos.y = transform.position.y; 
         transform.LookAt(lookPos);
 
         ResetAndPlayParticles();
+    }
 
-        if (wrongCount >= currentFatalMistake)
+    private void HandlePlayerTeleported()
+    {
+        if (isAmbushPending)
         {
-            StartCoroutine(JumpScareRoutine());
+            StartCoroutine(AmbushRoutine());
         }
     }
 
-    private void HandleWrongDecision()
+    private IEnumerator AmbushRoutine()
     {
-        wrongCount++;
-        Debug.Log("[SilhouetteManager] Silüet yaklaşıyor! Hata sayısı: " + wrongCount + "/" + currentFatalMistake);
-    }
+        // 1. OYUNCU IŞINLANDIĞI AN YERİNİ KAYDET
+        yield return new WaitForSeconds(0.1f);
+        Vector3 teleportLandPos = player.position;
 
-    private IEnumerator JumpScareRoutine()
-    {
-        PlayerController pController = player.GetComponent<PlayerController>(); 
-        
-        if (pController != null) pController.canMove = false; 
-
-        // 1. ÜZERİNE KAYMA AŞAMASI
-        float elapsed = 0f;
-        float duration = 0.8f; 
-        Vector3 startPos = transform.position;
-
-        while (elapsed < duration)
+        // 2. OYUNCU KAPIYI AÇIP 4 METRE YÜRÜYENE KADAR BEKLE
+        while (Vector3.Distance(player.position, teleportLandPos) < 4.0f)
         {
-            float t = elapsed / duration;
-            float shakeX = Random.Range(-0.05f, 0.05f);
-            float floatY = Mathf.Sin(elapsed * 30f) * 0.1f; 
-
-            Vector3 targetPlayerPos = player.position;
-            targetPlayerPos.y = startPos.y; 
-
-            Vector3 targetPos = Vector3.Lerp(startPos, targetPlayerPos, t);
-            transform.position = targetPos + new Vector3(shakeX, floatY, 0);
-            
-            Vector3 lookPos = player.position;
-            lookPos.y = transform.position.y;
-            transform.LookAt(lookPos);
-
-            elapsed += Time.deltaTime;
+            // Sen odanın içindeyken o sadece kafasıyla seni takip eder (Idle animasyonunda bekler)
+            transform.LookAt(new Vector3(player.position.x, transform.position.y, player.position.z));
             yield return null; 
         }
 
-        // 2. JUMP SCARE ANI
-        if (jumpScareImage != null) jumpScareImage.SetActive(true);
-        yield return new WaitForSeconds(1f); 
-        
-        // 3. SIFIRLAMA VE TEMİZLİK
-        if (jumpScareImage != null) jumpScareImage.SetActive(false); 
-        
-        // Sadece sayacı sıfırlıyoruz. Oyuncu yürümeye devam edip Sarı Çizgiye basınca döngü kusursuzca devam edecek.
-        wrongCount = 0; 
-        if (GameManager.Instance != null) GameManager.Instance.correctDecisionCount = 0;
+        // 3. OYUNCU ODADAN ÇIKTI! SALDIRI EMRİNİ VER.
+        jumpscareTrigger.ExecuteScare(player);
 
-        transform.position = new Vector3(0, -1000f, 0); 
-
-        if (pController != null) pController.canMove = true;
+        isAmbushPending = false;
+        ResetMistakes();
     }
 
-    public void ResetMistakes()
+    private void ResetMistakes()
     {
         wrongCount = 0;
-        currentFatalMistake = Random.Range(2, 5);
-    }
-
-    private void PlayAllParticles()
-    {
-        ParticleSystem[] particles = GetComponentsInChildren<ParticleSystem>();
-        foreach(ParticleSystem p in particles)
-        {
-            p.Play(true);
-        }
+        currentFatalMistake = Random.Range(2, 5); 
+        Debug.Log($"<color=orange>[Silüet] Sistem Sıfırlandı. Yeni Hata Limiti Zarı Atıldı: {currentFatalMistake}</color>");
     }
 
     private void ResetAndPlayParticles()
