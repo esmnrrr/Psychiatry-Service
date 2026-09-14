@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.SceneManagement; // Sahneler arası geçiş için şart
+using UnityEngine.SceneManagement; 
 using UnityEngine.UI;
 
 public class MainMenuController : MonoBehaviour
@@ -7,19 +7,22 @@ public class MainMenuController : MonoBehaviour
     [Header("Sahneler")]
     public string gameSceneName = "GameScene"; 
 
+    [Header("Paneller")]
+    [Tooltip("Continue, New Game gibi ana butonların bulunduğu panel/obje")]
+    public GameObject mainMenuPanel; 
+    [Tooltip("Ses ve hassasiyet ayarlarının bulunduğu panel")]
+    public GameObject settingsPanel;
+
     [Header("Buton Referansları")]
     public Button continueButton;
-    
-    [Header("Paneller")]
-    public GameObject settingsPanel;
 
     private void Start()
     {
-        // 1. Ayarlar menüsü açıksa başlangıçta gizle
+        // 1. Oyun başladığında kesinlikle Ana Menü açık, Ayarlar kapalı olmalı
+        if (mainMenuPanel != null) mainMenuPanel.SetActive(true);
         if (settingsPanel != null) settingsPanel.SetActive(false);
 
         // 2. CONTINUE Butonu
-        // Eğer kayıt dosyası yoksa Continue butonunu tıklanamaz yap.
         if (SaveManager.Instance != null && SaveManager.Instance.HasSaveFile())
         {
             continueButton.interactable = true;
@@ -30,43 +33,41 @@ public class MainMenuController : MonoBehaviour
         }
     }
 
-    // CONTINUE BUTONUNA BAĞLANACAK FONKSİYON
     public void OnContinueClicked()
     {
         Debug.Log("Kayıtlı oyuna devam ediliyor...");
-        // SaveManager zaten Awake içinde kendi dosyasını okuyor. 
-        // Biz sadece ana oyun sahnesini yüklüyoruz.
         SceneManager.LoadScene(gameSceneName);
     }
 
-    // NEW GAME BUTONUNA BAĞLANACAK FONKSİYON
     public void OnNewGameClicked()
     {
         Debug.Log("Yeni oyun başlatılıyor...");
-        
-        // Yeni oyuna basıldığında eski kaydı silip 0. evreden yeni kayıt oluşturuyoruz
         if (SaveManager.Instance != null)
         {
             SaveManager.Instance.SaveGame(0); 
         }
-        
         SceneManager.LoadScene(gameSceneName);
     }
 
-    // SETTINGS BUTONUNA BAĞLANACAK FONKSİYON
+    // AYARLAR BUTONUNA BASILINCA ÇALIŞIR
     public void OnSettingsClicked()
     {
-        if (settingsPanel != null)
-        {
-            // Panel kapalıysa açar, açıksa kapatır (Toggle mantığı)
-            settingsPanel.SetActive(!settingsPanel.activeSelf);
-        }
+        // Ana butonları gizle, Ayarlar panelini göster
+        if (mainMenuPanel != null) mainMenuPanel.SetActive(false);
+        if (settingsPanel != null) settingsPanel.SetActive(true);
     }
 
-    // QUIT BUTONUNA BAĞLANACAK FONKSİYON
+    // YENİ: GERİ (BACK) BUTONUNA BASILINCA ÇALIŞIR
+    public void OnBackClicked()
+    {
+        // Ayarlar panelini gizle, Ana butonları geri göster
+        if (settingsPanel != null) settingsPanel.SetActive(false);
+        if (mainMenuPanel != null) mainMenuPanel.SetActive(true);
+    }
+
     public void OnQuitClicked()
     {
         Debug.Log("Oyundan Çıkıldı!");
-        Application.Quit(); // Bu kod Unity Editöründe çalışmaz, sadece oyun Build alındığında oyunu kapatır.
+        Application.Quit(); 
     }
 }
