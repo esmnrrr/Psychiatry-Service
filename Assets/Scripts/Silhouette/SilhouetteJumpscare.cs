@@ -36,6 +36,10 @@ public class SilhouetteJumpscare : MonoBehaviour
         // 1. EVRE: KİLİTLENME VE ÇIĞLIK
         transform.LookAt(new Vector3(player.position.x, transform.position.y, player.position.z));
         
+        // // SİSİ KAPAT
+        // ParticleSystem[] particles = GetComponentsInChildren<ParticleSystem>();
+        // foreach(ParticleSystem p in particles) p.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
         if (silhouetteAnimator != null) silhouetteAnimator.SetTrigger("Jumpscare"); 
         if (jumpscareAudio != null) jumpscareAudio.Play();
         if (scaryFaceModel != null && normalModel != null)
