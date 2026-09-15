@@ -91,7 +91,7 @@ public class LoopStateController : MonoBehaviour
                 interactionRooms[currentLevelIndex].SetActive(true);
                 if(forwardTransportTrigger != null) forwardTransportTrigger.targetDestination = roomSpawnPoints[currentLevelIndex];
                 if(backwardTransportTrigger != null) backwardTransportTrigger.targetDestination = roomSpawnPoints[currentLevelIndex];
-                player.GetComponent<PlayerController>().ToggleInteractionUI(true);
+                //player.GetComponent<PlayerController>().ToggleInteractionUI(true);
             }
             anomalyManager.ClearAllAnomalies();
             hasAnomaly = false;
@@ -127,7 +127,7 @@ public class LoopStateController : MonoBehaviour
 
         hasAnomaly = false;
         anomalyManager.ClearAllAnomalies();
-        player.GetComponent<PlayerController>().ToggleInteractionUI(false);
+        //player.GetComponent<PlayerController>().ToggleInteractionUI(false);
         decisionMadeThisLoop = false;
         
         if (startPointAnchor != null)
