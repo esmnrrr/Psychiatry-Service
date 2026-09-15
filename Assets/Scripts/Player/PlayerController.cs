@@ -21,6 +21,11 @@ public class PlayerController : MonoBehaviour
         controller = GetComponent<CharacterController>();
         Cursor.lockState = CursorLockMode.Locked;
 
+        LoadSettings(); // Ayarları yükle
+    }
+
+    public void LoadSettings()
+    {
         float savedSensitivity = PlayerPrefs.GetFloat("MouseSensitivity", 2f);
         mouseSensitivity = savedSensitivity * 50f;
     }

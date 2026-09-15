@@ -37,6 +37,13 @@ public class PauseMenuManager : MonoBehaviour
         isPaused = false;
         Cursor.lockState = CursorLockMode.Locked; 
         Cursor.visible = false;
+
+        // Oyuna dönerken oyuncuyu bul ve yeni ayarları çekmesini sağla
+        PlayerController player = FindAnyObjectByType<PlayerController>();
+        if (player != null)
+        {
+            player.LoadSettings();
+        }
     }
 
     private void Pause()

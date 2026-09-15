@@ -35,17 +35,17 @@ public class SilhouetteJumpscare : MonoBehaviour
 
         // 1. EVRE: KİLİTLENME VE ÇIĞLIK
         transform.LookAt(new Vector3(player.position.x, transform.position.y, player.position.z));
-        
-        // // SİSİ KAPAT
-        // ParticleSystem[] particles = GetComponentsInChildren<ParticleSystem>();
-        // foreach(ParticleSystem p in particles) p.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
         if (silhouetteAnimator != null) silhouetteAnimator.SetTrigger("Jumpscare"); 
-        if (jumpscareAudio != null) jumpscareAudio.Play();
-        if (scaryFaceModel != null && normalModel != null)
+        
+        // --- KRİTİK ÇÖZÜM BURADA ---
+        if (jumpscareAudio != null) 
         {
-            normalModel.SetActive(false);
-            scaryFaceModel.SetActive(true);
+            // Önce sesin içinde bulunduğu o alt objeyi (ses tuzağını) zorla aktif et!
+            jumpscareAudio.gameObject.SetActive(true); 
+            
+            // Şimdi güvenle çal
+            jumpscareAudio.Play(); 
         }
 
         // Animator'ın Yelling (Bağırma) animasyonunu bitirmesini bekle
@@ -91,11 +91,11 @@ public class SilhouetteJumpscare : MonoBehaviour
 
         // 4. EVRE: TEMİZLİK VE SIFIRLAMA (Bugların Çözüldüğü Yer)
         if (mainCamera != null) mainCamera.fieldOfView = originalFOV;
-        if (scaryFaceModel != null && normalModel != null)
-        {
-            normalModel.SetActive(true);
-            scaryFaceModel.SetActive(false);
-        }
+        // if (scaryFaceModel != null && normalModel != null)
+        // {
+        //     normalModel.SetActive(true);
+        //     scaryFaceModel.SetActive(false);
+        // }
         
         transform.position = new Vector3(0, -1000f, 0); 
         
