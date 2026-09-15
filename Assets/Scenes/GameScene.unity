@@ -435,7 +435,7 @@ GameObject:
   - component: {fileID: 55021137}
   m_Layer: 0
   m_Name: CiftKapi_Sistemi4
-  m_TagString: Untagged
+  m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4967,7 +4967,7 @@ GameObject:
   - component: {fileID: 935084140}
   m_Layer: 0
   m_Name: CiftKapi_Sistemi2
-  m_TagString: Untagged
+  m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5059,6 +5059,7 @@ GameObject:
   - component: {fileID: 935532072}
   - component: {fileID: 935532074}
   - component: {fileID: 935532073}
+  - component: {fileID: 935532075}
   m_Layer: 5
   m_Name: Crosshair
   m_TagString: Untagged
@@ -5123,6 +5124,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 935532071}
   m_CullTransparentMesh: 1
+--- !u!225 &935532075
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 935532071}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1001 &937785812
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6928,7 +6941,7 @@ GameObject:
   - component: {fileID: 1239343211}
   m_Layer: 0
   m_Name: CiftKapi_Sistemi1
-  m_TagString: Untagged
+  m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7603,17 +7616,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 607201148662667910, guid: aab65ece254cc4748886217a57a4450d, type: 3}
-      propertyPath: crosshairUI
-      value: 
-      objectReference: {fileID: 935532071}
-    - target: {fileID: 607201148662667910, guid: aab65ece254cc4748886217a57a4450d, type: 3}
-      propertyPath: interactionTextUI
-      value: 
-      objectReference: {fileID: 1549898689}
     - target: {fileID: 3912842682035120320, guid: aab65ece254cc4748886217a57a4450d, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 4391129848154400853, guid: aab65ece254cc4748886217a57a4450d, type: 3}
+      propertyPath: textGroup
+      value: 
+      objectReference: {fileID: 1549898691}
+    - target: {fileID: 4391129848154400853, guid: aab65ece254cc4748886217a57a4450d, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 1728442388}
+    - target: {fileID: 4391129848154400853, guid: aab65ece254cc4748886217a57a4450d, type: 3}
+      propertyPath: crosshairGroup
+      value: 
+      objectReference: {fileID: 935532075}
+    - target: {fileID: 4391129848154400853, guid: aab65ece254cc4748886217a57a4450d, type: 3}
+      propertyPath: interactionCanvasGroup
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5909235847624647488, guid: aab65ece254cc4748886217a57a4450d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7658,19 +7679,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2661470555549911303, guid: aab65ece254cc4748886217a57a4450d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1728442387}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: aab65ece254cc4748886217a57a4450d, type: 3}
 --- !u!4 &1345484116 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5909235847624647488, guid: aab65ece254cc4748886217a57a4450d, type: 3}
-  m_PrefabInstance: {fileID: 1345484115}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1345484117 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2661470555549911303, guid: aab65ece254cc4748886217a57a4450d, type: 3}
   m_PrefabInstance: {fileID: 1345484115}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1347651356
@@ -8393,7 +8406,7 @@ GameObject:
   - component: {fileID: 1413539133}
   m_Layer: 0
   m_Name: CiftKapi_Sistemi5
-  m_TagString: Untagged
+  m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9496,6 +9509,7 @@ GameObject:
   - component: {fileID: 1549898688}
   - component: {fileID: 1549898690}
   - component: {fileID: 1549898689}
+  - component: {fileID: 1549898691}
   m_Layer: 5
   m_Name: Interaction
   m_TagString: Untagged
@@ -9510,7 +9524,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1549898687}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -9551,8 +9565,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 16777215
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9622,6 +9636,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1549898687}
   m_CullTransparentMesh: 1
+--- !u!225 &1549898691
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1549898687}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1001 &1552683150
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10627,24 +10653,11 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 172704089060056782, guid: aab65ece254cc4748886217a57a4450d, type: 3}
   m_PrefabInstance: {fileID: 1345484115}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1728442387
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+--- !u!4 &1728442388 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7101019573370973712, guid: aab65ece254cc4748886217a57a4450d, type: 3}
+  m_PrefabInstance: {fileID: 1345484115}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1345484117}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9208f045648d0bd40841581e608f07b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InteractionController
-  crosshair: {fileID: 935532072}
-  interactText: {fileID: 1549898689}
-  interactDistance: 5
-  interactableLayer:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!1 &1797701463
 GameObject:
   m_ObjectHideFlags: 0

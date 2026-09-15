@@ -1,6 +1,4 @@
 using UnityEngine;
-using TMPro;
-
 [RequireComponent(typeof(CharacterController))] 
 public class PlayerController : MonoBehaviour
 {
@@ -13,29 +11,18 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform playerCamera; 
     [SerializeField] private float mouseSensitivity = 100f; 
 
-    [Header("Etkileşim ve UI Ayarları")]
-    [SerializeField] private float interactionDistance = 3f; 
-    [SerializeField] private GameObject crosshairUI; 
-    [SerializeField] private TMP_Text interactionTextUI; 
-
     private float xRotation = 0f;
     private CharacterController controller;
     private Vector3 velocity;
     
     public bool canMove = true;
-    private bool canInteract = false; // UI'a bağımlı olmak yerine State kullanıyoruz
-
     void Start()
     {
         controller = GetComponent<CharacterController>();
         Cursor.lockState = CursorLockMode.Locked;
-    }
 
-    public void ToggleInteractionUI(bool isActive)
-    {
-        canInteract = isActive;
-        crosshairUI.SetActive(isActive);
-        if (!isActive) interactionTextUI.gameObject.SetActive(false); 
+        float savedSensitivity = PlayerPrefs.GetFloat("MouseSensitivity", 2f);
+        mouseSensitivity = savedSensitivity * 50f;
     }
 
     void Update()
@@ -46,7 +33,6 @@ public class PlayerController : MonoBehaviour
         if (canMove)
         {
             Move();
-            HandleInteraction();
         }
     }
 
@@ -83,32 +69,5 @@ public class PlayerController : MonoBehaviour
 
         playerCamera.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         transform.Rotate(Vector3.up * mouseX);
-    }
-
-    private void HandleInteraction()
-    {
-        if (!canInteract) return; // Sadece izin verildiğinde Raycast at (Performans artışı)
-
-        RaycastHit hit;
-        if (Physics.SphereCast(playerCamera.position, 0.3f, playerCamera.forward, out hit, interactionDistance))
-        {
-            if (hit.collider.CompareTag("Interactable"))
-            {
-                interactionTextUI.gameObject.SetActive(true); 
-                
-                if (Input.GetKeyDown(KeyCode.E))
-                {
-                    hit.collider.GetComponent<InteractableObject>()?.Interact();
-                }
-            }
-            else
-            {
-                interactionTextUI.gameObject.SetActive(false); 
-            }
-        }
-        else
-        {
-            interactionTextUI.gameObject.SetActive(false); 
-        }
     }
 }
