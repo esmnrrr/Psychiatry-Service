@@ -31,20 +31,20 @@ public class LightFlicker : MonoBehaviour
     {
         while (true)
         {
-            // YENİ MANTIK: Sürekli bozuksa kesin olarak senin belirlediğin süreyi (3 sn) bekler. 
-            // Normal florasansa eski sistem 1-5 sn arası rastgele bekler.
+            // Sürekli bozuksa kesin olarak 3 sn bekler. 
+            // Normal florasansa 1-5 sn arası rastgele bekler.
             float beklemeSuresi = surekliBozukMu ? bozukBeklemeSuresi : Random.Range(minAcikKalma, maxAcikKalma);
             
             SetLightState(true);
             yield return new WaitForSeconds(beklemeSuresi);
 
-            // "Diz diz diz" ritmi: 3 veya 4 kez titreme (Çok fazla titremeyi engelledik)
+            // 3 veya 4 kez titreme
             int flickerCount = surekliBozukMu ? Random.Range(3, 5) : Random.Range(1, 3);
             
             for (int i = 0; i < flickerCount; i++)
             {
                 SetLightState(false);
-                // Epilepsi riskini azaltmak için titreme hızını (0.02'den 0.08'e çektik) biraz yumuşattık
+                // Epilepsi riskini azaltmak için titreme hızını dusur
                 yield return new WaitForSeconds(Random.Range(0.08f, 0.12f)); 
                 
                 SetLightState(true);
