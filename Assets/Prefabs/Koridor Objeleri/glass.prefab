@@ -75,33 +75,5 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b2b7225ac7d69244e836a5577c406c69, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2214416481954987895}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b2b7225ac7d69244e836a5577c406c69, type: 3}
---- !u!23 &6980664813324317555 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: b2b7225ac7d69244e836a5577c406c69, type: 3}
-  m_PrefabInstance: {fileID: 8584379894906040311}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &8926330009848386214 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b2b7225ac7d69244e836a5577c406c69, type: 3}
-  m_PrefabInstance: {fileID: 8584379894906040311}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2214416481954987895
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8926330009848386214}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90179809feaa58142b107bbd5395dc0f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MaterialAnomaly
-  targetRenderer: {fileID: 6980664813324317555}
-  anomalyMaterials:
-  - {fileID: 2100000, guid: 3922c2cae817d464888dccc80a98d16c, type: 2}
