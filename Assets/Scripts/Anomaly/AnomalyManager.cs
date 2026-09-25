@@ -1,11 +1,21 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+// Inspector'da levelleri alt alta şık bir şekilde görmemizi sağlayacak özel sınıf
+[System.Serializable]
+public class LevelAnomalyPool
+{
+    public string levelName; 
+    public List<AnomalyBase> anomaliesForThisLevel;
+}
 public class AnomalyManager : MonoBehaviour
 {
-    [Header("Anomali Havuzu")]
-    [Tooltip("Sahnede aktifleşmeyi bekleyen tüm anomali scriptleri")]
-    [SerializeField] private List<AnomalyBase> anomalyList = new List<AnomalyBase>(); 
+    [Header("Level Anomali Havuzları")]
+    [Tooltip("Oyunundaki tüm levelleri ve onların anomalilerini buraya ekle")]
+    [SerializeField] private List<AnomalyBase> anomalyList = new List<AnomalyBase>();
+
+    // Oyuncunun bu turda karşılaşabileceği, henüz görmediği anomalilerin tutulduğu torba
+    private List<AnomalyBase> availableAnomalies = new List<AnomalyBase>(); 
 
     [Header("Şans ve Zar Ayarları")]
     [SerializeField, Range(0, 100)] private int baseAnomalyChance = 20; 
@@ -18,9 +28,19 @@ public class AnomalyManager : MonoBehaviour
 
     private int consecutiveAnomalies = 0;
     private int consecutiveEmpties = 0;
-    private int lastAnomalyIndex = -1; 
 
-    private void Awake() => currentAnomalyChance = baseAnomalyChance;
+    private void Awake()
+    {
+        currentAnomalyChance = baseAnomalyChance;
+        ResetAnomalyPool(); // Oyun başında torbayı doldur
+    }
+
+    // Ana listedeki her şeyi çekiliş torbasına kopyalar
+    private void ResetAnomalyPool()
+    {
+        availableAnomalies.Clear();
+        availableAnomalies.AddRange(anomalyList);
+    }
 
     public bool RollForAnomaly()
     {
@@ -59,23 +79,23 @@ public class AnomalyManager : MonoBehaviour
         Debug.Log($"[AnomalyManager] ZAR: BOŞ KORİDOR. Sonraki ihtimal: %{currentAnomalyChance}");
     }
 
-    // Aynı anomalinin üst üste çıkmasını engelle (Havuzda 1'den fazla obje varsa)
     public void SelectRandomAnomaly()
     {
-        if (anomalyList == null || anomalyList.Count == 0) return;
-
-        int randomIndex = Random.Range(0, anomalyList.Count);
-
-        if (anomalyList.Count > 1)
+        // Eğer torbada anomali kalmadıysa ne olacak?
+        if (availableAnomalies.Count == 0)
         {
-            while (randomIndex == lastAnomalyIndex)
-            {
-                randomIndex = Random.Range(0, anomalyList.Count);
-            }
+            Debug.LogWarning("Tüm anomaliler tüketildi! Havuz sıfırlanıyor...");
+            ResetAnomalyPool(); 
+            // Tasarım kararı: İstersen burada havuzu sıfırlamak yerine oyunu bitirebilir veya final eventi tetikleyebilirsin.
         }
 
-        lastAnomalyIndex = randomIndex;
-        anomalyList[randomIndex].ActivateAnomaly(); 
+        int randomIndex = Random.Range(0, availableAnomalies.Count);
+        AnomalyBase selectedAnomaly = availableAnomalies[randomIndex];
+
+        // SEÇİLEN ANOMALİYİ TORBADAN ÇIKAR (Bir daha gelmemesi için anahtar nokta)
+        availableAnomalies.RemoveAt(randomIndex);
+
+        selectedAnomaly.ActivateAnomaly(); 
     }
 
     public void ClearAllAnomalies()
