@@ -11,7 +11,8 @@ public class LightFlicker : MonoBehaviour
     public float bozukBeklemeSuresi = 3f;
 
     [Header("Işık & Materyal")]
-    public Light pointLight; 
+    [Tooltip("Titremesini istediğiniz tüm ışıkları (Spot ve Point) buraya ekleyin.")]
+    public Light[] lights; // TEK IŞIK YERİNE DİZİ (ARRAY) KULLANIYORUZ
     public MeshRenderer bulbRenderer; 
     public Material matAcik; 
     public Material matKapali; 
@@ -55,7 +56,15 @@ public class LightFlicker : MonoBehaviour
 
     private void SetLightState(bool isON)
     {
-        if(pointLight != null) pointLight.enabled = isON;
+        // DİZİDEKİ TÜM IŞIKLARI AYNI ANDA AÇIP KAPATAN DÖNGÜ
+        if (lights != null && lights.Length > 0)
+        {
+            foreach (Light l in lights)
+            {
+                if (l != null) l.enabled = isON;
+            }
+        }
+
         if(bulbRenderer != null) bulbRenderer.sharedMaterial = isON ? matAcik : matKapali;
     }
 
