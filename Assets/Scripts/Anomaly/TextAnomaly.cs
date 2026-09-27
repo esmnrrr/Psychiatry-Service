@@ -1,41 +1,54 @@
 using UnityEngine;
 using TMPro; 
 
+// Inspector'da yazıları ve hedefleri alt alta şıkça gruplamak için
+[System.Serializable]
+public class TextChangeData
+{
+    public TextMeshPro targetText; // Değişecek 3D Text objesi
+    public string anomalyString;   // Yeni yazacak olan ürkütücü metin
+    [HideInInspector] public string originalString; // Orijinal metni hafızada tutar
+}
+
 public class TextAnomaly : AnomalyBase
 {
-    [Header("Yazı Ayarları")]
-    [Tooltip("İçeriği değişecek olan 3D Text objesi")]
-    public TextMeshPro targetText; 
-    
-    [Tooltip("Anomali anında ekranda belirecek olan yeni yazı")]
-    public string anomalyString; 
-
-    private string originalString;
+    [Header("Çoklu Yazı Ayarları")]
+    [Tooltip("Aynı anda değişecek yazıların listesi")]
+    public TextChangeData[] textChanges;
 
     private void Awake()
     {
-        // Oyun başlarken hastanin/odanın gerçek adını hafızaya al
-        if (targetText != null)
+        // Oyun başlarken tüm orijinal yazıları sırayla hafızaya al
+        foreach (var item in textChanges)
         {
-            originalString = targetText.text; 
+            if (item.targetText != null)
+            {
+                item.originalString = item.targetText.text;
+            }
         }
     }
 
     public override void ActivateAnomaly()
     {
-        // Anomali tetiklendiğinde yazıyı değiştir
-        if (targetText != null)
+        // Anomali tetiklendiğinde listedeki HER ŞEYİ aynı anda değiştir
+        foreach (var item in textChanges)
         {
-            targetText.text = anomalyString; 
+            if (item.targetText != null)
+            {
+                item.targetText.text = item.anomalyString;
+            }
         }
     }
 
     public override void ResetAnomaly()
     {
-        // Döngü bittiğinde veya anomali sıfırlandığında orijinal isme geri dön
-        if (targetText != null)
+        // Tur bittiğinde hepsini orijinal haline geri döndür
+        foreach (var item in textChanges)
         {
-            targetText.text = originalString; 
+            if (item.targetText != null)
+            {
+                item.targetText.text = item.originalString;
+            }
         }
     }
 }
