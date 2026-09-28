@@ -11,7 +11,8 @@ public class LightFlicker : MonoBehaviour
     public float bozukBeklemeSuresi = 3f;
 
     [Header("Işık & Materyal")]
-    public Light pointLight; 
+    [Tooltip("Titremesini istediğiniz tüm ışıkları (Spot ve Point) buraya ekleyin.")]
+    public Light[] lights; // TEK IŞIK YERİNE DİZİ (ARRAY) KULLANIYORUZ
     public MeshRenderer bulbRenderer; 
     public Material matAcik; 
     public Material matKapali; 
@@ -22,8 +23,9 @@ public class LightFlicker : MonoBehaviour
 
     private Coroutine aktifRutin;
 
-    private void Start()
+    private void OnEnable()
     {
+        if (aktifRutin != null) StopCoroutine(aktifRutin);
         aktifRutin = StartCoroutine(FlickerRoutine());
     }
 
@@ -31,20 +33,20 @@ public class LightFlicker : MonoBehaviour
     {
         while (true)
         {
-            // YENİ MANTIK: Sürekli bozuksa kesin olarak senin belirlediğin süreyi (3 sn) bekler. 
-            // Normal florasansa eski sistem 1-5 sn arası rastgele bekler.
+            // Sürekli bozuksa kesin olarak 3 sn bekler. 
+            // Normal florasansa 1-5 sn arası rastgele bekler.
             float beklemeSuresi = surekliBozukMu ? bozukBeklemeSuresi : Random.Range(minAcikKalma, maxAcikKalma);
             
             SetLightState(true);
             yield return new WaitForSeconds(beklemeSuresi);
 
-            // "Diz diz diz" ritmi: 3 veya 4 kez titreme (Çok fazla titremeyi engelledik)
+            // 3 veya 4 kez titreme
             int flickerCount = surekliBozukMu ? Random.Range(3, 5) : Random.Range(1, 3);
             
             for (int i = 0; i < flickerCount; i++)
             {
                 SetLightState(false);
-                // Epilepsi riskini azaltmak için titreme hızını (0.02'den 0.08'e çektik) biraz yumuşattık
+                // Epilepsi riskini azaltmak için titreme hızını dusur
                 yield return new WaitForSeconds(Random.Range(0.08f, 0.12f)); 
                 
                 SetLightState(true);
@@ -55,13 +57,23 @@ public class LightFlicker : MonoBehaviour
 
     private void SetLightState(bool isON)
     {
-        if(pointLight != null) pointLight.enabled = isON;
+        // DİZİDEKİ TÜM IŞIKLARI AYNI ANDA AÇIP KAPATAN DÖNGÜ
+        if (lights != null && lights.Length > 0)
+        {
+            foreach (Light l in lights)
+            {
+                if (l != null) l.enabled = isON;
+            }
+        }
+
         if(bulbRenderer != null) bulbRenderer.sharedMaterial = isON ? matAcik : matKapali;
     }
 
     // TELEPORT MASKESİ
     public void ExecuteTeleportBlackout(float duration)
     {
+        if (!gameObject.activeInHierarchy) return;
+
         if (aktifRutin != null) StopCoroutine(aktifRutin);
         aktifRutin = StartCoroutine(TeleportBlackoutRoutine(duration));
     }
