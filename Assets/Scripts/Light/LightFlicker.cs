@@ -23,8 +23,9 @@ public class LightFlicker : MonoBehaviour
 
     private Coroutine aktifRutin;
 
-    private void Start()
+    private void OnEnable()
     {
+        if (aktifRutin != null) StopCoroutine(aktifRutin);
         aktifRutin = StartCoroutine(FlickerRoutine());
     }
 
@@ -71,6 +72,8 @@ public class LightFlicker : MonoBehaviour
     // TELEPORT MASKESİ
     public void ExecuteTeleportBlackout(float duration)
     {
+        if (!gameObject.activeInHierarchy) return;
+
         if (aktifRutin != null) StopCoroutine(aktifRutin);
         aktifRutin = StartCoroutine(TeleportBlackoutRoutine(duration));
     }
