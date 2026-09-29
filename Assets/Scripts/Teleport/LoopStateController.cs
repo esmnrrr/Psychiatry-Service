@@ -3,6 +3,10 @@ using TMPro;
 
 public class LoopStateController : MonoBehaviour
 {
+    [Header("Demo Ayarları")]
+    [Tooltip("Eğer tikliyse, 6. tur başarılı olduğunda etkileşim odasına geçmek yerine Demo Bitiş ekranını çağırır.")]
+    public bool isDemoVersiyon = true; // YENİ EKLENEN ANAHTAR
+
     [Header("Oyuncu ve Tek Merkez (Start Point)")]
     public Transform player;
     public Transform startPointAnchor; 
@@ -84,6 +88,18 @@ public class LoopStateController : MonoBehaviour
 
         if (GameManager.Instance.correctDecisionCount == 6)
         {
+            // 1. DEMO MODU KONTROLÜ
+            if (isDemoVersiyon)
+            {
+                Debug.Log("<color=yellow>[LoopStateController] DEMO BİTİŞİ TETİKLENDİ!</color>");
+                DemoManager demo = FindAnyObjectByType<DemoManager>();
+                if (demo != null) demo.DemoyuBitir();
+                
+                // Oyuncu ışınlanmasın diye mor zarların hedefini olduğu yerde bırakıyoruz
+                return; // Kodu burada kes, aşağıdaki Etkileşim Odası kodlarını okuma!
+            }
+
+            // 2. TAM SÜRÜM (Demo değilse orijinal kodun çalışmaya devam eder)
             Debug.Log("<color=green>[LoopStateController] 6 DOĞRU KARAR! Işınlayıcıların hedefi Etkileşim Odasına çevriliyor.</color>");
             int currentLevelIndex = (int)GameManager.Instance.currentLevel;
             if (currentLevelIndex < interactionRooms.Length)
@@ -91,14 +107,13 @@ public class LoopStateController : MonoBehaviour
                 interactionRooms[currentLevelIndex].SetActive(true);
                 if(forwardTransportTrigger != null) forwardTransportTrigger.targetDestination = roomSpawnPoints[currentLevelIndex];
                 if(backwardTransportTrigger != null) backwardTransportTrigger.targetDestination = roomSpawnPoints[currentLevelIndex];
-                //player.GetComponent<PlayerController>().ToggleInteractionUI(true);
             }
             anomalyManager.ClearAllAnomalies();
             hasAnomaly = false;
             return; 
         }
 
-        // Zarların hedefini ana merkeze bağla (Eğer Inspector'da atandıysa)
+        // Zarların hedefini ana merkeze bağla 
         if (startPointAnchor != null)
         {
             if(forwardTransportTrigger != null) forwardTransportTrigger.targetDestination = startPointAnchor;
@@ -127,7 +142,6 @@ public class LoopStateController : MonoBehaviour
 
         hasAnomaly = false;
         anomalyManager.ClearAllAnomalies();
-        //player.GetComponent<PlayerController>().ToggleInteractionUI(false);
         decisionMadeThisLoop = false;
         
         if (startPointAnchor != null)
