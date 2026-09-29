@@ -7564,8 +7564,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: MAIN MENU
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: a73f73810f6d6684ab26e511c0260daf, type: 2}
-  m_sharedMaterial: {fileID: -628043455975378523, guid: a73f73810f6d6684ab26e511c0260daf, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -12922,8 +12922,8 @@ MonoBehaviour:
   m_text: "Thank you for playing the demo!  \nDon't forget to add it to your wishlist
     on Steam."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6ece96ad4b44ba14a9279f6e83357658, type: 2}
-  m_sharedMaterial: {fileID: -3605862513126827390, guid: 6ece96ad4b44ba14a9279f6e83357658, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -15762,8 +15762,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: '[E]'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: a73f73810f6d6684ab26e511c0260daf, type: 2}
-  m_sharedMaterial: {fileID: -628043455975378523, guid: a73f73810f6d6684ab26e511c0260daf, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -17690,7 +17690,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!225 &1758489944
 CanvasGroup:
   m_ObjectHideFlags: 0
