@@ -2,23 +2,26 @@ using UnityEngine;
 
 public class MenuCameraSway : MonoBehaviour
 {
-    public float swayAmount = 0.5f; 
-    public float swaySpeed = 0.5f;
-    private Vector3 startPos;
+    [Header("CCTV Ayarları")]
+    [Tooltip("Kameranın merkezden sağa ve sola kaç derece döneceği (Örn: 10)")]
+    public float panAngle = 10f; 
+    [Tooltip("Dönüş motorunun hızı (Çok yavaş ve sabit olmalı)")]
+    public float panSpeed = 0.5f;
+
     private Quaternion startRot;
 
     void Start()
     {
-        startPos = transform.position;
+        // Başlangıç açısını hafızaya al (Kamera asla yerinden kıpırdamayacak)
         startRot = transform.rotation;
     }
 
     void Update()
     {
-        float xSway = Mathf.Sin(Time.time * swaySpeed) * swayAmount;
-        float ySway = Mathf.Cos(Time.time * swaySpeed * 0.8f) * (swayAmount * 0.5f);
+        // Sinüs dalgası ile sadece Y ekseninde (sağ-sol) mekanik tarama hareketi
+        float yRotation = Mathf.Sin(Time.time * panSpeed) * panAngle;
         
-        transform.position = startPos + new Vector3(xSway, ySway, 0) * 0.1f;
-        transform.rotation = startRot * Quaternion.Euler(ySway, xSway, 0);
+        // Sadece rotasyonu güncelliyoruz, transform.position tamamen sabit!
+        transform.rotation = startRot * Quaternion.Euler(0, yRotation, 0);
     }
 }
