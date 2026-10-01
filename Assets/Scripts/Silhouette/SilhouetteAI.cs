@@ -5,6 +5,7 @@ public class SilhouetteAI : MonoBehaviour
 {
     [Header("Hedef ve Ayarlar")]
     public Transform player;
+    public Camera playerCamera; 
     public float rotationSpeed = 3f;
     public float dangerDistance = 3.5f; 
     public float timeToScare = 2.0f; 
@@ -14,16 +15,20 @@ public class SilhouetteAI : MonoBehaviour
 
     private void Awake()
     {
-        // Jumpscare scriptini otomatik bulup tanımlar
         jumpscareTrigger = GetComponent<SilhouetteJumpscare>();
+    }
+
+    // YENİ: Canan her sahneye çıktığında (her yeni rauntta) hafızasını ve süresini sıfırlar
+    private void OnEnable()
+    {
+        proximityTimer = 0f;
     }
 
     private void Update()
     {
-        // Jumpscare anında veya oyuncu yoksa izlemeyi bırak
+        // Eğer oyuncu yoksa veya Canan ŞU AN jumpscare yapıyorsa hiçbir şey yapma (olduğun yerde dur)
         if (player == null || jumpscareTrigger.IsScaring) return;
 
-        // 1. Takip (LookAt) Matematiği
         Vector3 direction = player.position - transform.position;
         direction.y = 0; 
         if (direction != Vector3.zero)
@@ -31,19 +36,37 @@ public class SilhouetteAI : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), Time.deltaTime * rotationSpeed);
         }
 
-        // 2. Yakınlık ve Süre Ölçümü
         if (Vector3.Distance(transform.position, player.position) <= dangerDistance)
         {
             proximityTimer += Time.deltaTime;
             if (proximityTimer >= timeToScare)
             {
-                proximityTimer = 0f;
-                jumpscareTrigger.ExecuteScare(player); // 2 Saniye doldu, vur!
+                // KORKUTMA BAŞLIYOR: Bir sonraki raunt için süreyi anında sıfırla
+                proximityTimer = 0f; 
+                
+                bool isLooking = IsPlayerLookingAtMe();
+                jumpscareTrigger.ExecuteScare(player, isLooking); 
             }
         }
         else
         {
             proximityTimer = 0f;
         }
+    }
+
+    private bool IsPlayerLookingAtMe()
+    {
+        if (playerCamera == null) return true; 
+
+        // Canan'ın göğüs/yüz hizasını (1.5 metre yukarısını) hedef alıyoruz
+        Vector3 chestPosition = transform.position + Vector3.up * 1.5f; 
+        
+        Vector3 viewportPoint = playerCamera.WorldToViewportPoint(chestPosition);
+
+        bool isCananOnScreen = viewportPoint.z > 0 && 
+                               viewportPoint.x > -0.1f && viewportPoint.x < 1.1f && 
+                               viewportPoint.y > -0.1f && viewportPoint.y < 1.1f;
+
+        return isCananOnScreen; 
     }
 }

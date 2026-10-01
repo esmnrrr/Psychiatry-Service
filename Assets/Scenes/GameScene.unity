@@ -2738,7 +2738,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &231929007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11696,13 +11696,14 @@ GameObject:
   - component: {fileID: 1203074531}
   - component: {fileID: 1203074533}
   - component: {fileID: 1203074532}
+  - component: {fileID: 1203074534}
   m_Layer: 5
   m_Name: BlackoutEffectPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1203074531
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11760,6 +11761,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1203074530}
   m_CullTransparentMesh: 1
+--- !u!225 &1203074534
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203074530}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1001 &1205247315
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16469,6 +16482,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 863812827310212311, guid: 7661ae324559b4f4bb5c663bf816a63b, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 863812827310212311, guid: 7661ae324559b4f4bb5c663bf816a63b, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 910575653992942397, guid: 7661ae324559b4f4bb5c663bf816a63b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.96
@@ -16509,6 +16530,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4878341165626984110, guid: 7661ae324559b4f4bb5c663bf816a63b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21161,6 +21186,10 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 1728442386}
+    - target: {fileID: 2704862014865198573, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
+      propertyPath: blackoutCanvas
+      value: 
+      objectReference: {fileID: 1203074534}
     - target: {fileID: 5147795200948186632, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
       propertyPath: m_Name
       value: Canan
@@ -21213,6 +21242,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1345484116}
+    - target: {fileID: 7167469172547849871, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 1728442386}
     - target: {fileID: 7881877384755354769, guid: bc9799b057b50b94e98c9a6c61d6182c, type: 3}
       propertyPath: m_IsActive
       value: 0
