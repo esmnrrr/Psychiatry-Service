@@ -1620,7 +1620,7 @@ MonoBehaviour:
   interactionRooms: []
   roomSpawnPoints: []
   anomalyManager: {fileID: 2028435024}
-  silhouetteManager: {fileID: 0}
+  silhouetteManager: {fileID: 873329659}
   silhouetteAnchorPoint: {fileID: 1799771090}
 --- !u!4 &154315343
 Transform:
@@ -8983,6 +8983,17 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &873329659 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8096121094707093886, guid: e6b608f7cc8a43f48ba428627bbe3dbf, type: 3}
+  m_PrefabInstance: {fileID: 1074442351}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1430b95fe2b8dd846a9d30764195a2c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SilhouetteManager
 --- !u!1001 &908987767
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10804,18 +10815,6 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1345484116}
-    - target: {fileID: 8625900677501883937, guid: e6b608f7cc8a43f48ba428627bbe3dbf, type: 3}
-      propertyPath: ShapeModule.m_Scale.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8625900677501883937, guid: e6b608f7cc8a43f48ba428627bbe3dbf, type: 3}
-      propertyPath: ShapeModule.m_Scale.z
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8625900677501883937, guid: e6b608f7cc8a43f48ba428627bbe3dbf, type: 3}
-      propertyPath: ShapeModule.m_Position.y
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20176,6 +20175,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MaterialAnomaly
   targetRenderer: {fileID: 908987771}
   anomalyMaterials:
+  - {fileID: 2100000, guid: 0fbca6b1615919748842414df73d9f95, type: 2}
   - {fileID: 2100000, guid: 4882144940dd8aa43996c72a5f36c3ed, type: 2}
 --- !u!114 &2044086087 stripped
 MonoBehaviour:
