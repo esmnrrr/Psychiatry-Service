@@ -47,7 +47,9 @@ public class SilhouetteJumpscare : MonoBehaviour
         transform.position = targetPos;
         
         // Yüzünü doğrudan kameraya dön
-        transform.LookAt(mainCamera.transform.position);
+        Vector3 lookPos = mainCamera.transform.position;
+        lookPos.y = transform.position.y; 
+        transform.LookAt(lookPos);
 
         // 2. ANİMASYON: Eğilmiş halden ayağa kalkma animasyonunu tetikle
         if (silhouetteAnimator != null) silhouetteAnimator.SetTrigger("RiseScare");

@@ -10474,7 +10474,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeleportFlicker
   boundaryLights:
-  - {fileID: 0}
+  - {fileID: 524381644}
   blackoutDuration: 0.5
   teleportFlickerAudio: {fileID: 0}
 --- !u!4 &1037453595
@@ -10791,9 +10791,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 307070200682752109, guid: e6b608f7cc8a43f48ba428627bbe3dbf, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 657550821690919211, guid: e6b608f7cc8a43f48ba428627bbe3dbf, type: 3}
       propertyPath: m_Name
       value: woman_level1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2332087241818565042, guid: e6b608f7cc8a43f48ba428627bbe3dbf, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841307727223753693, guid: e6b608f7cc8a43f48ba428627bbe3dbf, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5620105714086401735, guid: e6b608f7cc8a43f48ba428627bbe3dbf, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5753859665245447449, guid: e6b608f7cc8a43f48ba428627bbe3dbf, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6336686654874754269, guid: e6b608f7cc8a43f48ba428627bbe3dbf, type: 3}
       propertyPath: player
@@ -10815,6 +10835,14 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1345484116}
+    - target: {fileID: 8681496205184030163, guid: e6b608f7cc8a43f48ba428627bbe3dbf, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9144696032669535147, guid: e6b608f7cc8a43f48ba428627bbe3dbf, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
