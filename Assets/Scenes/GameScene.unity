@@ -326,7 +326,7 @@ GameObject:
   m_Component:
   - component: {fileID: 16395722}
   m_Layer: 0
-  m_Name: BackwardCorridor
+  m_Name: ForwardCorridor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3744,7 +3744,7 @@ GameObject:
   m_Component:
   - component: {fileID: 279246737}
   m_Layer: 0
-  m_Name: Fake Back
+  m_Name: Fake For
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5458,6 +5458,7 @@ GameObject:
   - component: {fileID: 394038480}
   - component: {fileID: 394038482}
   - component: {fileID: 394038481}
+  - component: {fileID: 394038483}
   m_Layer: 0
   m_Name: Trigger_Teleport_Backward
   m_TagString: Untagged
@@ -5474,7 +5475,7 @@ Transform:
   m_GameObject: {fileID: 394038479}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -12, y: 1.5, z: -1.5}
+  m_LocalPosition: {x: -11.94, y: 1.5, z: -1.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5512,8 +5513,24 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3, y: 3, z: 0.01}
+  m_Size: {x: 3, y: 3, z: 0.001}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &394038483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 394038479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd896f0b6e966fa4cbf5be99d436b832, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeleportFlicker
+  boundaryLights:
+  - {fileID: 674233160}
+  blackoutDuration: 1
+  teleportFlickerAudio: {fileID: 0}
 --- !u!1001 &406517500
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9342,7 +9359,7 @@ GameObject:
   - component: {fileID: 817708727}
   - component: {fileID: 817708726}
   m_Layer: 0
-  m_Name: Stage_Prep_Backward
+  m_Name: Stage_Prep_Forward
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11208,7 +11225,7 @@ GameObject:
   - component: {fileID: 1012070703}
   - component: {fileID: 1012070702}
   m_Layer: 0
-  m_Name: Trigger_Teleport_Backward
+  m_Name: Trigger_Teleport_Forward
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11223,7 +11240,7 @@ Transform:
   m_GameObject: {fileID: 1012070700}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -12, y: 1.5, z: -1.5}
+  m_LocalPosition: {x: -11.94, y: 1.5, z: -1.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11242,7 +11259,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeleportFlicker
   boundaryLights:
-  - {fileID: 0}
+  - {fileID: 1320552136}
   blackoutDuration: 0.5
   teleportFlickerAudio: {fileID: 0}
 --- !u!114 &1012070703
@@ -16831,7 +16848,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2205768805522617043, guid: 495776328f1110e4dbde284f82e3cfab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.99
+      value: -3.004
       objectReference: {fileID: 0}
     - target: {fileID: 2205768805522617043, guid: 495776328f1110e4dbde284f82e3cfab, type: 3}
       propertyPath: m_LocalPosition.y
@@ -18570,7 +18587,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!225 &1758489944
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -21014,7 +21031,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1058286759185039197, guid: 71ef9c1454a090f4aa32a58d8d386eed, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.495
+      value: -2.514
       objectReference: {fileID: 0}
     - target: {fileID: 1058286759185039197, guid: 71ef9c1454a090f4aa32a58d8d386eed, type: 3}
       propertyPath: m_LocalPosition.y
@@ -21477,7 +21494,7 @@ Transform:
   m_GameObject: {fileID: 2096705818}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -6, y: 1.5, z: -1.5}
+  m_LocalPosition: {x: -6.06, y: 1.5, z: -1.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21497,7 +21514,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TeleportFlicker
   boundaryLights:
   - {fileID: 524381644}
-  blackoutDuration: 0.5
+  blackoutDuration: 1
   teleportFlickerAudio: {fileID: 0}
 --- !u!1001 &2101388667
 PrefabInstance:
