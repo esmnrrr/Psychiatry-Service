@@ -5528,6 +5528,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeleportFlicker
   boundaryLights:
+  - {fileID: 524381644}
   - {fileID: 674233160}
   blackoutDuration: 1
   teleportFlickerAudio: {fileID: 0}
@@ -11259,6 +11260,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeleportFlicker
   boundaryLights:
+  - {fileID: 37623758}
   - {fileID: 1320552136}
   blackoutDuration: 0.5
   teleportFlickerAudio: {fileID: 0}
@@ -11642,7 +11644,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeleportFlicker
   boundaryLights:
-  - {fileID: 524381644}
+  - {fileID: 37623758}
   blackoutDuration: 0.5
   teleportFlickerAudio: {fileID: 0}
 --- !u!4 &1037453595
