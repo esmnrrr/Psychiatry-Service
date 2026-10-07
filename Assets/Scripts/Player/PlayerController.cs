@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using System.Collections;
 [RequireComponent(typeof(CharacterController))] 
 public class PlayerController : MonoBehaviour
 {
@@ -133,5 +133,38 @@ public class PlayerController : MonoBehaviour
 
         playerCamera.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         transform.Rotate(Vector3.up * mouseX);
+    }
+
+    // =========================================================================
+    // YENİ EKLENEN BÖLÜM: PÜRÜZSÜZ (SEAMLESS) IŞINLANMA SİSTEMİ
+    // =========================================================================
+
+    public void TeleportRelative(Transform fromTrigger, Transform toTarget)
+    {
+        StartCoroutine(TeleportRoutine(fromTrigger, toTarget));
+    }
+
+    private IEnumerator TeleportRoutine(Transform fromTrigger, Transform toTarget)
+    {
+        // 1-FRAME YIRTILMASINI ÖNLER: Kameranın o anki kareyi çizmesini bekle
+        yield return new WaitForEndOfFrame();
+
+        if (controller != null) controller.enabled = false;
+        
+        velocity = Vector3.zero; // İvmeyi sıfırla (Kamera sarsıntısını önler)
+        
+        // Scale'den bağımsız (Kusursuz) Göreli Pozisyonlama
+        Vector3 worldOffset = transform.position - fromTrigger.position;
+        Vector3 localOffset = Quaternion.Inverse(fromTrigger.rotation) * worldOffset;
+        
+        Vector3 finalPosition = toTarget.position + (toTarget.rotation * localOffset);
+        Quaternion finalRotation = toTarget.rotation * Quaternion.Inverse(fromTrigger.rotation) * transform.rotation;
+        
+        transform.position = finalPosition;
+        transform.rotation = finalRotation;
+        
+        Physics.SyncTransforms(); // Fiziği anında yeni konuma sabitle
+        
+        if (controller != null) controller.enabled = true;
     }
 }
