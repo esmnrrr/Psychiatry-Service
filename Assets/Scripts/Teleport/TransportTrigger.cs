@@ -28,17 +28,27 @@ public class TransportTrigger : MonoBehaviour
 
                 Debug.Log($"<color=magenta>[TransportTrigger]</color> Doğru yönden girildi! Oyuncu {targetDestination.name} noktasına ışınlanıyor...");
 
-                Vector3 relativePosition = transform.InverseTransformPoint(other.transform.position);
-                Quaternion relativeRotation = targetDestination.rotation * Quaternion.Inverse(transform.rotation);
+                // Vector3 relativePosition = transform.InverseTransformPoint(other.transform.position);
+                // Quaternion relativeRotation = targetDestination.rotation * Quaternion.Inverse(transform.rotation);
 
-                cc.enabled = false;
-                other.transform.position = targetDestination.TransformPoint(relativePosition);
-                other.transform.rotation = relativeRotation * other.transform.rotation;
-                Physics.SyncTransforms();
-                cc.enabled = true;
+                // cc.enabled = false;
+                // other.transform.position = targetDestination.TransformPoint(relativePosition);
+                // other.transform.rotation = relativeRotation * other.transform.rotation;
+                // Physics.SyncTransforms();
+                // cc.enabled = true;
 
-                Debug.Log("<color=green>[TransportTrigger]</color> Işınlanma Bitti! Kapı kilitlerini açması için sinyal gönderiliyor.");
-                GameEvents.OnPlayerTeleported?.Invoke();
+                // Debug.Log("<color=green>[TransportTrigger]</color> Işınlanma Bitti! Kapı kilitlerini açması için sinyal gönderiliyor.");
+                // GameEvents.OnPlayerTeleported?.Invoke();
+
+                // Işınlanma işlemini PlayerController'ın içindeki o kusursuz (yırtılma önleyici) Coroutine fonksiyonuna paslıyoruz.
+                PlayerController pController = other.GetComponent<PlayerController>();
+                if (pController != null)
+                {
+                    pController.TeleportRelative(transform, targetDestination);
+
+                    Debug.Log("<color=green>[TransportTrigger]</color> Işınlanma Bitti! Kapı kilitlerini açması için sinyal gönderiliyor.");
+                    GameEvents.OnPlayerTeleported?.Invoke();
+                }
             }
         }
     }

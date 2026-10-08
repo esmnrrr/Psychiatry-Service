@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using System.Collections;
 [RequireComponent(typeof(CharacterController))] 
 public class PlayerController : MonoBehaviour
 {
@@ -57,68 +57,71 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         MouseLook();
-        ApplyGravity(); 
 
         if (canMove)
         {
-            Move();
+            // 1. ÖNCE fiziksel boyutu ve kamerayı ayarla
             HandleCrouch(); 
+            
+            // 2. SONRA yerçekimi ve hareketi hesaplaıp uygula
+            ApplyMovementAndGravity(); 
+        }
+        else
+        {
+            // Sadece hareket edemiyorken yerçekimi çalışsın
+            ApplyMovementAndGravity(true); 
         }
     }
 
-    private void ApplyGravity()
+    private void ApplyMovementAndGravity(bool gravityOnly = false)
     {
+        // Y ekseni (Yerçekimi)
         if (controller.isGrounded && velocity.y < 0)
         {
             velocity.y = -2f;
         }
-
         velocity.y += gravity * Time.deltaTime;
-        controller.Move(velocity * Time.deltaTime);
-    }
 
-    private void Move()
-    {
-        float x = Input.GetAxis("Horizontal");
-        float z = Input.GetAxis("Vertical");
+        Vector3 finalMove = Vector3.zero;
 
-        isCrouching = Input.GetKey(KeyCode.LeftControl);
-        
-        float currentSpeed = isCrouching ? crouchSpeed : walkSpeed;
+        // X ve Z ekseni (Yürüme)
+        if (!gravityOnly)
+        {
+            float x = Input.GetAxis("Horizontal");
+            float z = Input.GetAxis("Vertical");
+            
+            // isCrouching değişkeni artık HandleCrouch içinde belirlenmeli
+            float currentSpeed = isCrouching ? crouchSpeed : walkSpeed;
+            finalMove = transform.right * x + transform.forward * z;
+            finalMove *= currentSpeed;
+        }
 
-        Vector3 move = transform.right * x + transform.forward * z;
-        controller.Move(move * currentSpeed * Time.deltaTime);
+        // Yerçekimini de nihai harekete ekle
+        finalMove.y = velocity.y;
+
+        // 3. EN SON CharacterController'ı tek seferde hareket ettir.
+        // Frame başına birden fazla controller.Move() çağırmak titremeyi artırır.
+        controller.Move(finalMove * Time.deltaTime);
     }
 
     private void HandleCrouch()
     {
-        // 1. Hedef yüzdeyi belirle (Eğiliyorsa 1, ayaktaysa 0)
+        isCrouching = Input.GetKey(KeyCode.LeftControl); // Input'u buraya taşıdık
+
         float targetPercent = isCrouching ? 1f : 0f;
-        
-        // 2. Yüzdeyi yumuşakça artır/azalt (Lerp'i SADECE burada kullanıyoruz, yaylanma bitti!)
         crouchPercent = Mathf.Lerp(crouchPercent, targetPercent, Time.deltaTime * crouchTransitionSpeed);
 
-        // 3. Boyu (Height) bu kusursuz yüzdeye göre ayarla
         float currentHeight = Mathf.Lerp(standingHeight, crouchHeight, crouchPercent);
         controller.height = currentHeight;
 
-        // 4. Merkezi (Center) tam olarak anlık boy farkına göre hesapla. (Fizik motoru asla çakışmaz)
         float heightDiff = standingHeight - currentHeight;
         controller.center = standingCenter - new Vector3(0, heightDiff / 2f, 0);
 
-        // 5. İkinci Capsule Collider'ı eşitle
-        if (capsuleCollider != null)
-        {
-            capsuleCollider.height = controller.height;
-            capsuleCollider.center = controller.center;
-        }
-
-        // 6. Kamerayı da tam olarak boyun kısaldığı miktar kadar aşağı indir
         if (playerCamera != null)
         {
             float targetCamY = originalCameraPosY - heightDiff;
             Vector3 camPos = playerCamera.localPosition;
-            camPos.y = targetCamY; // Zaten "crouchPercent" sayesinde yumuşak geldiği için tekrar Lerp kullanmıyoruz
+            camPos.y = targetCamY; 
             playerCamera.localPosition = camPos;
         }
     }
@@ -133,5 +136,38 @@ public class PlayerController : MonoBehaviour
 
         playerCamera.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         transform.Rotate(Vector3.up * mouseX);
+    }
+
+    // =========================================================================
+    // YENİ EKLENEN BÖLÜM: PÜRÜZSÜZ (SEAMLESS) IŞINLANMA SİSTEMİ
+    // =========================================================================
+
+    public void TeleportRelative(Transform fromTrigger, Transform toTarget)
+    {
+        StartCoroutine(TeleportRoutine(fromTrigger, toTarget));
+    }
+
+    private IEnumerator TeleportRoutine(Transform fromTrigger, Transform toTarget)
+    {
+        // 1-FRAME YIRTILMASINI ÖNLER: Kameranın o anki kareyi çizmesini bekle
+        yield return new WaitForEndOfFrame();
+
+        if (controller != null) controller.enabled = false;
+        
+        velocity = Vector3.zero; // İvmeyi sıfırla (Kamera sarsıntısını önler)
+        
+        // Scale'den bağımsız (Kusursuz) Göreli Pozisyonlama
+        Vector3 worldOffset = transform.position - fromTrigger.position;
+        Vector3 localOffset = Quaternion.Inverse(fromTrigger.rotation) * worldOffset;
+        
+        Vector3 finalPosition = toTarget.position + (toTarget.rotation * localOffset);
+        Quaternion finalRotation = toTarget.rotation * Quaternion.Inverse(fromTrigger.rotation) * transform.rotation;
+        
+        transform.position = finalPosition;
+        transform.rotation = finalRotation;
+        
+        Physics.SyncTransforms(); // Fiziği anında yeni konuma sabitle
+        
+        if (controller != null) controller.enabled = true;
     }
 }
