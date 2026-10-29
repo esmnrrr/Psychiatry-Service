@@ -68,17 +68,29 @@ public class CameraMotion : MonoBehaviour
         transform.localPosition = Vector3.Lerp(transform.localPosition, targetPos, Time.deltaTime * 10f);
     }
 
+    // private void CameraTiltSway()
+    // {
+    //     // Fare hareketine göre kameraya hafif bir eğilme (tilt) efekti veriyoruz
+    //     float mouseX = Input.GetAxis("Mouse X") * swayMultiplier;
+    //     float mouseY = Input.GetAxis("Mouse Y") * swayMultiplier;
+
+    //     Quaternion targetRotation = Quaternion.Euler(
+    //         transform.localRotation.eulerAngles.x - mouseY,
+    //         transform.localRotation.eulerAngles.y + mouseX,
+    //         -mouseX // Sağa sola dönerken kameranın hafifçe yatarak dönmesi
+    //     );
+
+    //     transform.localRotation = Quaternion.Slerp(transform.localRotation, targetRotation, Time.deltaTime * swaySmooth);
+    // }
+
     private void CameraTiltSway()
     {
-        // Fare hareketine göre kameraya hafif bir eğilme (tilt) efekti veriyoruz
         float mouseX = Input.GetAxis("Mouse X") * swayMultiplier;
         float mouseY = Input.GetAxis("Mouse Y") * swayMultiplier;
 
-        Quaternion targetRotation = Quaternion.Euler(
-            transform.localRotation.eulerAngles.x - mouseY,
-            transform.localRotation.eulerAngles.y + mouseX,
-            -mouseX // Sağa sola dönerken kameranın hafifçe yatarak dönmesi
-        );
+        // Z eksenini (yatma) mouseX'in TERSİNE göre ayarla.
+        // X eksenini (yukarı/aşağı bakma eğimi) istersen ekleyebilirsin ama genelde sway için sadece Z yeterlidir.
+        Quaternion targetRotation = Quaternion.Euler(0f, 0f, -mouseX);
 
         transform.localRotation = Quaternion.Slerp(transform.localRotation, targetRotation, Time.deltaTime * swaySmooth);
     }
