@@ -1,5 +1,37 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &173102658580972385
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1369191067426887308}
+  m_Layer: 0
+  m_Name: CameraHolder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1369191067426887308
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 173102658580972385}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7101019573370973712}
+  m_Father: {fileID: 5909235847624647488}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2661470555549911303
 GameObject:
   m_ObjectHideFlags: 0
@@ -12,7 +44,6 @@ GameObject:
   - component: {fileID: 172704089060056782}
   - component: {fileID: 722129675610801571}
   - component: {fileID: 165541883363698974}
-  - component: {fileID: 4503963640789183505}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -29,11 +60,11 @@ Transform:
   m_GameObject: {fileID: 2661470555549911303}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.7, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 0, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5909235847624647488}
+  m_Father: {fileID: 1369191067426887308}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &172704089060056782
 Camera:
@@ -93,7 +124,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2661470555549911303}
-  m_Enabled: 0
+  m_Enabled: 1
 --- !u!114 &165541883363698974
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138,25 +169,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!114 &4503963640789183505
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2661470555549911303}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: db903f4bcdfe29f4fbcb49382ed600e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraMotion
-  enableHeadbob: 1
-  bobFrequency: 5
-  bobAmplitude: 0.05
-  runMultiplier: 1.5
-  enableSway: 1
-  swaySmooth: 4
-  swayMultiplier: 2
 --- !u!1 &3912842682035120320
 GameObject:
   m_ObjectHideFlags: 0
@@ -192,7 +204,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7101019573370973712}
+  - {fileID: 1369191067426887308}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4077071238014170058
@@ -210,7 +222,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3912842682035120320}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -313,9 +325,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   walkSpeed: 3
-  runSpeed: 5
+  crouchSpeed: 1.5
   gravity: -9.81
-  playerCamera: {fileID: 7101019573370973712}
+  crouchHeight: 1
+  crouchTransitionSpeed: 8
+  playerCamera: {fileID: 1369191067426887308}
   mouseSensitivity: 100
   canMove: 1
 --- !u!114 &4391129848154400853
@@ -330,7 +344,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9208f045648d0bd40841581e608f07b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
-  playerCamera: {fileID: 0}
+  playerCamera: {fileID: 7101019573370973712}
   interactionDistance: 3
-  interactionCanvasGroup: {fileID: 0}
   fadeSpeed: 10
+  crosshairGroup: {fileID: 0}
+  textGroup: {fileID: 0}

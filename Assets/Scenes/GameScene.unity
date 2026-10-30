@@ -14464,10 +14464,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 722129675610801571, guid: aab65ece254cc4748886217a57a4450d, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3912842682035120320, guid: aab65ece254cc4748886217a57a4450d, type: 3}
       propertyPath: m_Name
       value: Player
@@ -14477,20 +14473,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1549898691}
     - target: {fileID: 4391129848154400853, guid: aab65ece254cc4748886217a57a4450d, type: 3}
-      propertyPath: playerCamera
-      value: 
-      objectReference: {fileID: 1728442388}
-    - target: {fileID: 4391129848154400853, guid: aab65ece254cc4748886217a57a4450d, type: 3}
       propertyPath: crosshairGroup
       value: 
       objectReference: {fileID: 935532075}
-    - target: {fileID: 4391129848154400853, guid: aab65ece254cc4748886217a57a4450d, type: 3}
-      propertyPath: interactionCanvasGroup
-      value: 
+    - target: {fileID: 5585359747114759179, guid: aab65ece254cc4748886217a57a4450d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5909235847624647488, guid: aab65ece254cc4748886217a57a4450d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.35
       objectReference: {fileID: 0}
     - target: {fileID: 5909235847624647488, guid: aab65ece254cc4748886217a57a4450d, type: 3}
       propertyPath: m_LocalPosition.y
